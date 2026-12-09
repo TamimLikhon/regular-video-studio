@@ -8,7 +8,6 @@ They went through several stages of scaling, and some of the solutions they came
 I'm Adil, a software developer. I've worked with several companies across the world, and I've also been involved in building products that serve thousands of users.
 In this video, I want to walk you through Instagram's scaling journey and explain how they solved these problems step by step.
 Let's start from the beginning.
-Stage 1: The First Server Couldn't Handle the Traffic
 When Instagram was first being developed, the engineering team kept things pretty simple.
 They had a Django application, PostgreSQL as their database, and the entire setup was running on a single physical machine.
 And this wasn't even a particularly powerful machine.
@@ -31,7 +30,6 @@ EC2 allowed them to run their application on cloud-based virtual machines and in
 This gave them much more flexibility than relying on a single physical machine.
 But moving to the cloud was only the beginning.
 As Instagram continued growing, the next problem started appearing.
-Stage 2: Too Many Database Connections
 As the application grew, Instagram needed more application servers to handle incoming requests.
 And that introduced a new problem.
 Think about how a typical backend application communicates with PostgreSQL.
@@ -59,7 +57,6 @@ This is called connection pooling.
 And it's particularly useful when you're running multiple application servers.
 The important thing here is that adding more application servers doesn't mean you should keep increasing your database connections without limits.
 Sometimes, you need to manage how those servers communicate with your database more efficiently.
-Stage 3: Too Many Reads Were Slowing Down the Database
 Now let's move to another problem.
 Think about how Instagram works.
 You open the application, refresh your feed, scroll through photos, open someone's profile, and check their posts.
@@ -101,7 +98,6 @@ Read replicas help with reads.
 Caching helps reduce reads.
 But what happens when the primary database itself starts struggling with writes and the total amount of stored data?
 That's where the next stage begins.
-Stage 4: The Photos Table Became Too Large
 As Instagram grew, the amount of data it was storing increased rapidly.
 And one of the biggest parts of that data was related to photos.
 Now, here's something important.
@@ -134,7 +130,6 @@ Their database was already getting close to the memory capacity of the largest m
 They couldn't simply keep upgrading the server forever.
 At some point, one machine was no longer enough.
 So, they needed a different approach.
-Stage 5: One Database Wasn't Enough — Sharding
 Now comes one of the most important parts of Instagram's scaling journey.
 They needed to distribute their data across multiple database servers.
 This technique is called database sharding.
@@ -177,7 +172,6 @@ Don't tie your logical data distribution directly to the number of physical serv
 By creating more logical shards than physical machines, you give yourself much more flexibility when your infrastructure grows.
 But even after solving the storage and distribution problem, Instagram had one more challenge.
 And this one was particularly interesting.
-Stage 6: Generating Unique IDs Across Multiple Databases
 Remember how PostgreSQL normally generates IDs?
 You create a table, define an auto-incrementing primary key, and every new row gets the next available number.
 For example:
@@ -224,7 +218,6 @@ The shard ID inside the generated ID identifies the logical shard, not necessari
 The application can use its shard mapping to determine which physical database currently holds that logical shard.
 This gives Instagram a way to generate unique IDs across multiple databases while keeping the routing information inside the ID itself.
 And that's a pretty elegant solution.
-PostgreSQL Kept Scaling
 Now, let's look at the bigger picture.
 Instagram went from running its entire application on a single machine to operating an architecture with multiple application servers, caching layers, read replicas, and thousands of logical database shards.
 And they didn't have to throw away PostgreSQL to get there.
@@ -235,7 +228,6 @@ Of course, Instagram's infrastructure continued evolving over the years. They in
 But the important lesson isn't that PostgreSQL can solve every database problem.
 It's that you don't always need to replace your existing technology just because your application is growing.
 Sometimes, the real solution is to understand your bottleneck and improve the way you're using the tools you already have.
-Conclusion
 So, what can we learn from Instagram's scaling journey?
 First, start simple. You don't need a complicated infrastructure when you're building your first version.
 Second, understand database connections. Adding more application servers without managing database connections properly can create another bottleneck.

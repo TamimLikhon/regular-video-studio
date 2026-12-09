@@ -6,6 +6,8 @@ out/
 *.mp4
 *.mp3
 *.wav
+# …but the small SFX library must be in the repo, or the Colab render has no sound effects
+!public/sfx/*.mp3
 public/videos/*/video/
 public/videos/*/audio/
 public/videos/*/thumb/*.png

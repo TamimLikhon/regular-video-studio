@@ -4,7 +4,7 @@ import {textWidth} from '../measure';
 import {clamp, EASE_IN_OUT} from '../motions';
 import {COLORS, colorOf, FONT, glass, isCream, useLayout} from '../theme';
 import type {ColorName, CustomScene} from '../types';
-import {ap, apOut, Badge, brandColor, Header, Icon, NS, past, useNow} from './kit';
+import {ap, apOut, Badge, brandColor, Header, Icon, NS as NS0, past, useNow} from './kit';
 import type {IconName, LogoName} from './kit';
 
 /* ───────────────────────── Flow: architecture diagrams ───────────────────────── */
@@ -34,7 +34,7 @@ export type FlowEdge = {from: string; to: string; at?: number; label?: string; c
 export type FlowGroup = {label: string; x: number; y: number; w: number; h: number; at?: number; failAt?: number; color?: ColorName; outAt?: number};
 export type FlowPackets = {path: string[]; from: number; to: number; every?: number; hop?: number; color?: ColorName};
 export type FlowNote = {text: string; at: number; x: number; y: number; color?: ColorName; size?: number; outAt?: number};
-export type FlowProps = {kicker?: string; title?: string; nodes: FlowNode[]; edges?: FlowEdge[]; groups?: FlowGroup[]; packets?: FlowPackets[]; notes?: FlowNote[]; top?: number};
+export type FlowProps = {kicker?: string; title?: string; nodes: FlowNode[]; edges?: FlowEdge[]; groups?: FlowGroup[]; packets?: FlowPackets[]; notes?: FlowNote[]; top?: number; scale?: number};
 
 /** Node scale: diagram boxes and their type, sized for reading on a phone. */
 
@@ -45,6 +45,10 @@ export const Flow: CustomScene = ({ctx, props}) => {
   const u = L.u;
   const now = useNow(ctx);
   const {box} = ctx;
+  // Sparse diagrams read bigger: few nodes → larger boxes and type (override with `scale`).
+  const nCount = P.nodes.length;
+  const sizeUp = P.scale ?? (nCount <= 2 ? 1.45 : nCount <= 3 ? 1.3 : nCount <= 4 ? 1.15 : 1);
+  const NS = NS0 * sizeUp;
   // Diagram area: below the header.
   const top = box.y + (P.title || P.kicker ? (P.top ?? 150) * u : 30 * u);
   const area = {x: box.x, y: top, w: box.w, h: box.y + box.h - top};
@@ -335,7 +339,7 @@ export const Flow: CustomScene = ({ctx, props}) => {
           return (
             <div
               key={`n${i}`}
-              style={{position: 'absolute', left: area.x + nt.x * area.w, top: area.y + nt.y * area.h, translate: '-50% -50%', opacity: v, scale: `${0.9 + 0.1 * v}`, fontFamily: FONT, fontWeight: 800, fontSize: (nt.size ?? 30) * u, color: c, whiteSpace: 'nowrap', textShadow: `0 0 ${18 * u}px ${c}55`}}
+              style={{position: 'absolute', left: area.x + nt.x * area.w, top: area.y + nt.y * area.h, translate: '-50% -50%', opacity: v, scale: `${0.9 + 0.1 * v}`, fontFamily: FONT, fontWeight: 800, fontSize: (nt.size ?? 30) * u * Math.max(1, sizeUp), color: c, whiteSpace: 'nowrap', textShadow: `0 0 ${18 * u}px ${c}55`}}
             >
               {nt.text}
             </div>

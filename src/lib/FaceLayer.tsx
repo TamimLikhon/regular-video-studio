@@ -92,7 +92,7 @@ export const FaceLayer: React.FC<{beats: Beat[]; face: FaceSpec; slug: string}> 
           borderRadius: s.r,
           overflow: 'hidden',
           opacity: s.o,
-          boxShadow: full ? undefined : `0 0 0 ${s.ring * 0.6}px ${COLORS.amber}, 0 0 ${14 * L.u}px ${COLORS.amber}30, 0 ${24 * L.u}px ${60 * L.u}px rgba(0,0,0,0.55)`,
+          boxShadow: full ? undefined : `0 0 0 ${s.ring * 0.4}px ${COLORS.amber}, 0 0 ${8 * L.u}px ${COLORS.amber}12, 0 ${24 * L.u}px ${60 * L.u}px rgba(0,0,0,0.55)`,
           background: COLORS.bgDeep,
         }}
       >

@@ -143,11 +143,13 @@ export const Gauges: CustomScene = ({ctx, props}) => {
   const u = L.u;
   const now = useNow(ctx);
   const {box} = ctx;
-  const top = box.y + 170 * u;
+  // Few gauges → bigger rows, so a sparse canvas still reads clearly.
+  const k = P.items.length <= 3 ? 1.55 : P.items.length <= 5 ? 1.3 : 1;
+  const top = box.y + (k > 1 ? 200 : 170) * u;
   return (
     <AbsoluteFill>
       <Header now={now} ctx={ctx} kicker={P.kicker} title={P.title} />
-      <div style={{position: 'absolute', left: box.x, top, width: box.w * 0.92, display: 'flex', flexDirection: 'column', gap: 24 * u}}>
+      <div style={{position: 'absolute', left: box.x, top, width: box.w * 0.94, display: 'flex', flexDirection: 'column', gap: 24 * u * k}}>
         {P.items.map((g, i) => {
           const v = ap(now, g.at, 0.45);
           const fill = ap(now, g.at + 0.2, 1.4, EASE_IN_OUT) * g.to;
@@ -156,11 +158,11 @@ export const Gauges: CustomScene = ({ctx, props}) => {
           const c = level > 0.78 ? COLORS.red : level > 0.55 ? COLORS.amber : COLORS.green;
           return (
             <div key={i} style={{opacity: v, translate: `${(1 - v) * 24 * u}px 0`, display: 'flex', alignItems: 'center', gap: 24 * u}}>
-              <div style={{width: 330 * u, fontFamily: FONT, fontWeight: 700, fontSize: 26 * u, color: COLORS.text}}>{g.label}</div>
-              <div style={{flex: 1, height: 22 * u, borderRadius: 11 * u, background: 'rgba(138,151,181,0.15)', overflow: 'hidden', border: `${1 * u}px solid ${COLORS.line}`}}>
-                <div style={{width: `${level * 100}%`, height: '100%', borderRadius: 11 * u, background: `linear-gradient(90deg, ${COLORS.green}, ${c})`, boxShadow: `0 0 ${16 * u}px ${c}88`}} />
+              <div style={{width: 330 * u * (1 + (k - 1) * 0.8), fontFamily: FONT, fontWeight: 700, fontSize: 26 * u * k, lineHeight: 1.1, color: COLORS.text}}>{g.label}</div>
+              <div style={{flex: 1, height: 22 * u * k, borderRadius: 11 * u * k, background: 'rgba(138,151,181,0.15)', overflow: 'hidden', border: `${1 * u}px solid ${COLORS.line}`}}>
+                <div style={{width: `${level * 100}%`, height: '100%', borderRadius: 11 * u * k, background: `linear-gradient(90deg, ${COLORS.green}, ${c})`, boxShadow: `0 0 ${16 * u}px ${c}88`}} />
               </div>
-              <div style={{width: 120 * u, textAlign: 'right', fontFamily: FONT, fontWeight: 800, fontSize: 26 * u, color: c, fontVariantNumeric: 'tabular-nums'}}>{g.value ?? `${Math.round(level * 100)}%`}</div>
+              <div style={{width: 120 * u * k, textAlign: 'right', fontFamily: FONT, fontWeight: 800, fontSize: 26 * u * k, color: c, fontVariantNumeric: 'tabular-nums'}}>{g.value ?? `${Math.round(level * 100)}%`}</div>
             </div>
           );
         })}

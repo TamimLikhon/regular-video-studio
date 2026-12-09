@@ -1,4 +1,0 @@
-Caption words from episodes/instagram-postgresql-scaling/voiceover-en.txt (3052 words); timings from whisper base.en
-2976/3052 script words matched whisper exactly (97%); 7 spelled-out numbers shown as digits; the rest were timed by position
-81 spoken words are not in the voiceover file (kept as whisper heard them; check their spelling in captions.json)
-3129 words, voiceover ends at 1773.02s -> src/videos/instagram-postgresql-scaling/captions.json

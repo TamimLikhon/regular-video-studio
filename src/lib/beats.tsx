@@ -397,6 +397,8 @@ export const QuoteBeat: React.FC<{ctx: BeatContext}> = ({ctx}) => {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
+          alignItems: 'center',
+          textAlign: 'center',
           transform: `translateY(${-sec * 2 * L.u}px)`,
         }}
       >
@@ -406,10 +408,10 @@ export const QuoteBeat: React.FC<{ctx: BeatContext}> = ({ctx}) => {
           motion={beat.motion}
           f={f + 2}
           fps={ctx.fps}
-          style={{fontFamily: FONT, fontWeight: 500, fontSize: L.type.body * L.u * 1.25, lineHeight: 1.28, color: COLORS.text}}
+          style={{fontFamily: FONT, fontWeight: 600, fontSize: L.type.body * L.u * 1.7, lineHeight: 1.22, color: COLORS.text}}
         />
         {beat.body ? (
-          <div style={{fontFamily: FONT, fontWeight: 700, fontSize: L.type.kicker * L.u, letterSpacing: 2, color: COLORS.muted, marginTop: 36 * L.u, opacity: ramp(f, 18, 12)}}>
+          <div style={{fontFamily: FONT, fontWeight: 700, fontSize: L.type.kicker * L.u * 1.3, letterSpacing: 2, color: COLORS.muted, marginTop: 36 * L.u, opacity: ramp(f, 18, 12)}}>
             — {beat.body}
           </div>
         ) : null}
