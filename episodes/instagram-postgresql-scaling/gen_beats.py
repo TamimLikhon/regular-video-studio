@@ -27,7 +27,7 @@ t = T('something interesting')
 v.talk(t, 'ONE OF THE LARGEST PLATFORMS IN THE WORLD')
 
 t = T('In its early days')
-custom(t, 'explain', 'Flow', {'kicker': 'Instagram, 2010', 'title': 'One machine, one database', 'nodes': [
+custom(t, 'anim', 'Flow', {'kicker': 'Instagram, 2010', 'title': 'One machine, one database', 'nodes': [
     {'id': 'app', 'label': 'Django', 'icon': 'django', 'x': 0.32, 'y': 0.45, 'at': t},
     {'id': 'pg', 'label': 'PostgreSQL', 'sub': 'primary database', 'icon': 'db', 'logo': 'postgres', 'x': 0.72, 'y': 0.45, 'at': T('with PostgreSQL as its primary', t)},
     {'id': 'box', 'label': 'Single physical machine', 'icon': 'server', 'x': 0.5, 'y': 0.86, 'w': 420, 'at': t}],
@@ -156,7 +156,7 @@ custom(t, 'explain', 'Flow', {'kicker': 'More app servers', 'title': 'Each serve
 t = T('And as you increase the number', t)
 custom(t, 'explain', 'Gauges', {'kicker': 'Growing fast', 'title': 'Connections climbing into the thousands', 'items': [
     {'label': 'Active queries', 'at': t + 0.2, 'to': 0.2},
-    {'label': 'Idle connections', 'at': t + 0.4, 'to': 0.9, 'redAt': T('hundreds or even thousands', t)}],
+    {'label': 'Idle connections', 'at': t + 0.4, 'to': 0.35, 'redAt': T('hundreds or even thousands', t)}],
     'footer': {'text': 'Most of them aren’t even doing anything.', 'at': T('Most of those connections', t)}},
     transition='slide-up', sfx=sfx(('riser', T('hundreds or even thousands', t) - 0.3), ('blip', T('Most of those connections', t))))
 
@@ -232,11 +232,17 @@ t = T('As Instagram grew', t)
 v.talk(t, 'STAGE 4 · THE PHOTOS TABLE')
 
 t = T('The original image files are handled separately', t)
+tbl1 = T('for users', t)
+tbl2 = T('comments', tbl1)
+tbl3 = T('likes', tbl2)
+tbl4 = T('photos, and other', tbl3)
 custom(t, 'explain', 'Flow', {'kicker': 'Images vs metadata', 'title': 'Images are stored separately', 'nodes': [
     {'id': 'files', 'label': 'Image files', 'icon': 'box', 'x': 0.16, 'y': 0.4, 'at': t},
     {'id': 'pg', 'label': 'PostgreSQL', 'sub': 'metadata only', 'icon': 'db', 'logo': 'postgres', 'x': 0.78, 'y': 0.4, 'w': 240, 'at': T('The database stores information', t),
-     'tags': [{'text': 'IDs · ownership · captions', 'at': T('IDs, ownership, captions', t), 'color': 'cyan'}]}]},
-    transition='fade', sfx=sfx(('pop', T('The database stores information', t))))
+     'tags': [{'text': 'IDs · ownership · captions', 'at': T('IDs, ownership, captions', t), 'color': 'cyan'},
+              {'text': 'Users', 'at': tbl1, 'color': 'amber'}, {'text': 'Comments', 'at': tbl2, 'color': 'amber'},
+              {'text': 'Likes', 'at': tbl3, 'color': 'amber'}, {'text': 'Photos', 'at': tbl4, 'color': 'amber'}]}]},
+    transition='fade', sfx=sfx(('pop', T('The database stores information', t)), ('pop', tbl1), ('pop', tbl2), ('pop', tbl3), ('pop', tbl4)))
 
 t = T('Instead of keeping all these', t)
 custom(t, 'explain', 'Flow', {'kicker': 'Vertical partitioning', 'title': 'Split by type of data', 'groups': [
@@ -257,8 +263,8 @@ v.talk(t)
 
 t = T('At that time, the largest', t)
 custom(t, 'explain', 'Gauges', {'kicker': 'Closing in on the limit', 'title': 'Photo DB vs. largest EC2 RAM', 'items': [
-    {'label': 'Photo database', 'at': t + 0.2, 'to': 0.88, 'value': '60 GB'},
-    {'label': 'Largest EC2 RAM', 'at': t + 0.4, 'to': 1.0, 'value': '68 GB', 'redAt': T('Think about that', t)}],
+    {'label': 'Photo database', 'at': t + 0.2, 'to': 0.5, 'value': '60 GB', 'redAt': T('Think about that', t)},
+    {'label': 'Largest EC2 RAM', 'at': t + 0.4, 'to': 1.0, 'value': '68 GB'}],
     'footer': {'text': 'They couldn’t just keep upgrading forever.', 'at': T('keep upgrading the server forever', t)}},
     transition='iris', sfx=sfx(('riser', T('Think about that', t) - 0.3), ('blip', T('keep upgrading the server forever', t))))
 
@@ -293,7 +299,7 @@ custom(t, 'explain', 'Flow', {'kicker': 'Adding a server', 'title': 'Remapping i
 t = T('Instead of creating only a few', t)
 log8 = T('eight logical shards but only two', t)
 mapAB = T('the remaining four to the Server B', t)
-custom(t, 'anim', 'Flow', {'kicker': 'Instagram’s fix', 'title': 'Thousands of logical shards, few physical servers', 'nodes': [
+custom(t, 'explain', 'Flow', {'kicker': 'Instagram’s fix', 'title': 'Thousands of logical shards, few physical servers', 'nodes': [
     {'id': 'l1', 'label': 'Shard 1-4', 'icon': 'box', 'x': 0.12, 'y': 0.25, 'at': log8},
     {'id': 'l2', 'label': 'Shard 5-8', 'icon': 'box', 'x': 0.12, 'y': 0.72, 'at': log8 + 0.1},
     {'id': 'a', 'label': 'Server A', 'icon': 'db', 'logo': 'postgres', 'x': 0.82, 'y': 0.25, 'w': 220, 'at': log8},
@@ -332,10 +338,10 @@ beat(t, 'explain', 'code', motion='type-code', fileName='schema.sql', code="CREA
 t = T('But what happens when you have', t)
 collide = T('with the same ID', t)
 custom(t, 'explain', 'Flow', {'kicker': 'Two shards, two sequences', 'title': 'Both generate ID 1', 'nodes': [
-    {'id': 'a', 'label': 'Server A', 'icon': 'db', 'x': 0.18, 'y': 0.3, 'at': t, 'tags': [{'text': 'photo → ID 1', 'at': T('might receive ID1', t)}]},
-    {'id': 'b', 'label': 'Server B', 'icon': 'db', 'x': 0.18, 'y': 0.75, 'at': t + 0.1, 'tags': [{'text': 'photo → ID 1', 'at': T('might also receive ID1', t)}], 'failAt': collide}],
+    {'id': 'a', 'label': 'Server A', 'icon': 'db', 'x': 0.18, 'y': 0.3, 'at': t, 'tags': [{'text': 'photo → ID 1', 'at': T('might receive ID 1', t)}]},
+    {'id': 'b', 'label': 'Server B', 'icon': 'db', 'x': 0.18, 'y': 0.75, 'at': t + 0.1, 'tags': [{'text': 'photo → ID 1', 'at': T('might also receive ID 1', t)}], 'failAt': collide}],
     'notes': [{'text': 'two different photos, same ID', 'at': collide + 0.3, 'x': 0.65, 'y': 0.5, 'color': 'red', 'size': 30}]},
-    transition='iris', sfx=sfx(('pop', T('might receive ID1', t)), ('shutter', collide)))
+    transition='iris', sfx=sfx(('pop', T('might receive ID 1', t)), ('shutter', collide)))
 
 t = T('a custom 64-bit ID system', t)
 custom(t, 'anim', 'IdBits', {'barAt': t + 0.3, 'timeAt': T('The first 41 bits', t), 'shardAt': T('The next 13 bits', t), 'seqAt': T('the final 10 bits represent', t)},

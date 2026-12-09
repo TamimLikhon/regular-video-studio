@@ -224,7 +224,7 @@ The shard ID inside the generated ID identifies the logical shard, not necessari
 The application can use its shard mapping to determine which physical database currently holds that logical shard.
 This gives Instagram a way to generate unique IDs across multiple databases while keeping the routing information inside the ID itself.
 And that's a pretty elegant solution.
-The Result: PostgreSQL Kept Scaling
+PostgreSQL Kept Scaling
 Now, let's look at the bigger picture.
 Instagram went from running its entire application on a single machine to operating an architecture with multiple application servers, caching layers, read replicas, and thousands of logical database shards.
 And they didn't have to throw away PostgreSQL to get there.

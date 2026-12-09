@@ -348,7 +348,8 @@ export const TitleBeat: React.FC<{ctx: BeatContext}> = ({ctx}) => {
           left: box.x,
           top: box.y,
           width: box.w,
-          height: box.h,
+          // Centre in the upper ~80% of the box: keeps the title well clear of the caption line below.
+          height: box.h * 0.8,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
@@ -391,7 +392,8 @@ export const QuoteBeat: React.FC<{ctx: BeatContext}> = ({ctx}) => {
           left: box.x + box.w * 0.06,
           top: box.y,
           width: box.w * 0.88,
-          height: box.h,
+          // Centre in the upper ~80% of the box: keeps the quote well clear of the caption line below.
+          height: box.h * 0.8,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',

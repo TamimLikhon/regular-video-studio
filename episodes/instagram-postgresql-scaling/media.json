@@ -1,8 +1,13 @@
 {
   "width": 1352,
-  "height": 878,
-  "aspect": 1.5399,
-  "crop": null,
-  "duration": 1738.4,
-  "voiceoverDuration": 1738.51
+  "height": 852,
+  "aspect": 1.5869,
+  "crop": {
+    "w": 1352,
+    "h": 852,
+    "x": 0,
+    "y": 26
+  },
+  "duration": 1681.4,
+  "voiceoverDuration": 1681.48
 }

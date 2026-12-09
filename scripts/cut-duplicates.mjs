@@ -16,9 +16,17 @@ const audioFile = join(pub, 'audio', 'voiceover.mp3');
 const mediaFile = join(studio, 'episodes', slug, 'media.json');
 
 // [start, end) ranges to remove, seconds, on the current (post silence-cut) timeline.
+// Round 2 (verified against raw whisper word timings + ffmpeg silencedetect before cutting):
+//   453.2-457.78   first take "So let's move to another platform." (kept take: "...another problem.")
+//   1055.3-1058.25 stutter "imagine you have eight," (kept take: "imagine you have eight logical shards...")
+//   1350.4-1355.9  ~5.5s dead air before "Now, let's put everything together."
+//   1385.05-1394.46 aborted restart "PostgreSQL's internal using PL/pgSQL" (kept: "...which is PostgreSQL's internal programming language.")
+//   1409.55-1428.9 ~19.3s dead air (long pause) before "they wanted to avoid adding..."
+//   1459.9-1462.5  false start "there's" (kept take: "there's one thing worth understanding.")
+//   1500.6-1506.1  ad-libbed "When comes the result of that solution" (cut straight to "PostgreSQL Kept Scaling")
+//   1669.15-1671.05 false start "Instagram" (kept take: "Instagram's 64-bit ID system...")
 const REMOVE = [
-  [714.94, 737.46],
-  [1524.22, 1534.86],
+  [1097.54, 1102.74],
 ];
 
 const remotionDir = join(studio, 'node_modules', '@remotion');
