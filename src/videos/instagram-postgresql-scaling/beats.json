@@ -1,0 +1,2532 @@
+{
+ "title": "How Instagram Scaled to Billions of Users Using PostgreSQL",
+ "language": "en",
+ "voiceover": "audio/voiceover.mp3",
+ "music": null,
+ "captions": true,
+ "sfxVolume": 0.5,
+ "background": "cream",
+ "face": {
+  "file": "video/face.mp4",
+  "focusX": 0.47,
+  "focusY": 0.38,
+  "talkY": 0.46,
+  "cornerZoom": 1.15,
+  "cornerShape": "square",
+  "aspect": 1.5399
+ },
+ "beats": [
+  {
+   "id": "b01",
+   "start": 0.0,
+   "end": 8.44,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "cut",
+   "motion": "build"
+  },
+  {
+   "id": "b02",
+   "start": 8.44,
+   "end": 14.82,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "ONE OF THE LARGEST PLATFORMS IN THE WORLD"
+   },
+   "transition": "fade",
+   "motion": "draw"
+  },
+  {
+   "id": "b03",
+   "start": 14.82,
+   "end": 24.3,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Instagram, 2010",
+    "title": "One machine, one database",
+    "nodes": [
+     {
+      "id": "app",
+      "label": "Django",
+      "icon": "django",
+      "x": 0.32,
+      "y": 0.45,
+      "at": 14.82,
+      "logo": "django"
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "sub": "primary database",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.72,
+      "y": 0.45,
+      "at": 20.38
+     },
+     {
+      "id": "box",
+      "label": "Single physical machine",
+      "icon": "server",
+      "x": 0.5,
+      "y": 0.86,
+      "w": 420,
+      "at": 14.82
+     }
+    ],
+    "edges": [
+     {
+      "from": "app",
+      "to": "pg"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "app",
+       "pg"
+      ],
+      "from": 15.42,
+      "to": 24.3,
+      "every": 0.7
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 20.38
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b04",
+   "start": 24.3,
+   "end": 54.28,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "One scaling problem after another",
+    "title": "Four problems hit at once",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "Servers couldn’t handle the traffic",
+        "icon": "server",
+        "at": 29.86
+       },
+       {
+        "text": "Database connections became a problem",
+        "icon": "queue",
+        "at": 32.76
+       },
+       {
+        "text": "Too many reads on the database",
+        "icon": "chart",
+        "at": 35.7
+       },
+       {
+        "text": "Even the biggest machine wasn’t enough",
+        "icon": "db",
+        "at": 42.44
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 29.86,
+     "volume": 0.6
+    },
+    {
+     "file": "shutter",
+     "at": 32.76,
+     "volume": 0.6
+    },
+    {
+     "file": "shutter",
+     "at": 35.7,
+     "volume": 0.6
+    },
+    {
+     "file": "shutter",
+     "at": 42.44,
+     "volume": 0.6
+    }
+   ],
+   "motion": "rise"
+  },
+  {
+   "id": "b05",
+   "start": 54.28,
+   "end": 65.14,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "push-in"
+  },
+  {
+   "id": "b06",
+   "start": 65.14,
+   "end": 78.56,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "NameCard",
+   "props": {
+    "name": "Adil",
+    "role": "Software Developer",
+    "chips": [
+     {
+      "text": "Worked with companies worldwide",
+      "icon": "globe",
+      "at": 68.76
+     },
+     {
+      "text": "Products serving 100,000s of users",
+      "icon": "users",
+      "at": 75.98
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 68.76
+    },
+    {
+     "file": "pop",
+     "at": 75.98
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b07",
+   "start": 78.56,
+   "end": 86.14,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "In this video",
+    "title": "Instagram’s scaling journey, step by step",
+    "columns": 2,
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "One machine → EC2",
+        "icon": "server",
+        "at": 78.86
+       },
+       {
+        "text": "Connection pooling",
+        "icon": "queue",
+        "at": 79.16
+       },
+       {
+        "text": "Read replicas & caching",
+        "icon": "bolt",
+        "at": 79.46000000000001
+       },
+       {
+        "text": "Vertical partitioning",
+        "icon": "db",
+        "at": 79.76
+       },
+       {
+        "text": "Sharding",
+        "icon": "gear",
+        "at": 80.06
+       },
+       {
+        "text": "Unique ID generation",
+        "icon": "code",
+        "at": 80.36
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 78.86
+    },
+    {
+     "file": "pop",
+     "at": 79.16
+    },
+    {
+     "file": "pop",
+     "at": 79.46
+    },
+    {
+     "file": "pop",
+     "at": 79.76
+    },
+    {
+     "file": "pop",
+     "at": 80.06
+    },
+    {
+     "file": "pop",
+     "at": 80.36
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b08",
+   "start": 86.14,
+   "end": 89.3,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "parallax"
+  },
+  {
+   "id": "b09",
+   "start": 89.3,
+   "end": 98.1,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 1,
+   "title": "The First Server Couldn’t Handle the Traffic",
+   "scene": "Paper",
+   "props": {
+    "heading": "What We Can Learn From Instagram",
+    "principles": [
+     "Start simple, don’t over-engineer early",
+     "Manage your database connections",
+     "Separate reads from writes",
+     "Know vertical partitioning",
+     "Understand database sharding",
+     "Think carefully about ID generation"
+    ],
+    "index": 1,
+    "writeAt": 91.7,
+    "headAt": 89.9
+   },
+   "transition": "wipe",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 89.35
+    },
+    {
+     "file": "paper",
+     "at": 91.7,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b10",
+   "start": 98.1,
+   "end": 102.02,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "STAGE 1 · ONE MACHINE"
+   },
+   "transition": "fade",
+   "motion": "build"
+  },
+  {
+   "id": "b11",
+   "start": 102.02,
+   "end": 110.1,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Instagram’s first setup",
+    "title": "Everything on one physical machine",
+    "nodes": [
+     {
+      "id": "app",
+      "label": "Django",
+      "icon": "django",
+      "x": 0.3,
+      "y": 0.4,
+      "at": 102.02,
+      "logo": "django"
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.68,
+      "y": 0.4,
+      "at": 104.18
+     },
+     {
+      "id": "box",
+      "label": "Less powerful than Mike’s MacBook Pro",
+      "icon": "server",
+      "x": 0.5,
+      "y": 0.84,
+      "w": 480,
+      "at": 106.74
+     }
+    ],
+    "edges": [
+     {
+      "from": "app",
+      "to": "pg"
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 104.18
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b12",
+   "start": 110.1,
+   "end": 124.66,
+   "kind": "quote",
+   "layout": "split",
+   "title": "less powerful than his MacBook Pro",
+   "body": "Mike Krieger, Instagram co-founder",
+   "motion": "mask-up",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 122.96
+    }
+   ]
+  },
+  {
+   "id": "b13",
+   "start": 124.66,
+   "end": 135.66,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "wipe",
+   "motion": "rise"
+  },
+  {
+   "id": "b14",
+   "start": 135.66,
+   "end": 138.56,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "push-in"
+  },
+  {
+   "id": "b15",
+   "start": 138.56,
+   "end": 147.64,
+   "kind": "stat",
+   "layout": "anim",
+   "motion": "count-up",
+   "kicker": "October 2010 · first 24 hours",
+   "prefix": "",
+   "value": 25000,
+   "suffix": " sign-ups",
+   "label": "in the first 24 hours",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 143.36
+    },
+    {
+     "file": "blip",
+     "at": 144.36
+    }
+   ]
+  },
+  {
+   "id": "b16",
+   "start": 147.64,
+   "end": 155.02,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "pan-left"
+  },
+  {
+   "id": "b17",
+   "start": 155.02,
+   "end": 172.48,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Launch day",
+    "title": "Far more traffic than expected",
+    "nodes": [
+     {
+      "id": "u",
+      "label": "New users",
+      "icon": "users",
+      "x": 0.12,
+      "y": 0.45,
+      "at": 155.02
+     },
+     {
+      "id": "app",
+      "label": "Single server",
+      "icon": "server",
+      "x": 0.65,
+      "y": 0.45,
+      "w": 240,
+      "at": 155.22,
+      "failAt": 163.38
+     }
+    ],
+    "edges": [
+     {
+      "from": "u",
+      "to": "app",
+      "failAt": 163.38
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "u",
+       "app"
+      ],
+      "from": 155.42000000000002,
+      "to": 163.38,
+      "every": 0.25
+     }
+    ],
+    "notes": [
+     {
+      "text": "Requests failing, errors returned",
+      "at": 163.68,
+      "x": 0.5,
+      "y": 0.9,
+      "color": "red",
+      "size": 30
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "riser",
+     "at": 155.32
+    },
+    {
+     "file": "shutter",
+     "at": 163.38
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b18",
+   "start": 172.48,
+   "end": 178.88,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "parallax"
+  },
+  {
+   "id": "b19",
+   "start": 178.88,
+   "end": 204.04,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "Surprisingly simple issues",
+    "title": "Not every problem was the database",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "Django errors on missing favicon",
+        "icon": "code",
+        "at": 187.2,
+        "checkAt": 188.0,
+        "logo": "django"
+       },
+       {
+        "text": "Operating system limits",
+        "icon": "gear",
+        "at": 191.62,
+        "checkAt": 192.42000000000002
+       },
+       {
+        "text": "Memory usage",
+        "icon": "chart",
+        "at": 193.48,
+        "checkAt": 194.07999999999998
+       },
+       {
+        "text": "Server configuration",
+        "icon": "server",
+        "at": 194.9,
+        "checkAt": 195.70000000000002
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 187.2
+    },
+    {
+     "file": "pop",
+     "at": 191.62
+    },
+    {
+     "file": "pop",
+     "at": 193.48
+    }
+   ],
+   "motion": "build"
+  },
+  {
+   "id": "b20",
+   "start": 204.04,
+   "end": 210.92,
+   "kind": "title",
+   "layout": "split",
+   "motion": "blur-in",
+   "kicker": "An important lesson",
+   "title": "Your first bottleneck isn’t always the database.",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 204.24
+    }
+   ]
+  },
+  {
+   "id": "b21",
+   "start": 210.92,
+   "end": 217.31,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "iris",
+   "motion": "draw"
+  },
+  {
+   "id": "b22",
+   "start": 217.31,
+   "end": 248.62,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "The fix",
+    "title": "Moving to Amazon EC2",
+    "nodes": [
+     {
+      "id": "box",
+      "label": "Single physical machine",
+      "icon": "server",
+      "x": 0.14,
+      "y": 0.45,
+      "w": 260,
+      "at": 217.31,
+      "outAt": 229.1
+     },
+     {
+      "id": "ec2",
+      "label": "Amazon EC2",
+      "sub": "cloud VMs",
+      "icon": "cloud",
+      "logo": "aws",
+      "x": 0.68,
+      "y": 0.45,
+      "w": 260,
+      "at": 223.12,
+      "tags": [
+       {
+        "text": "scale as needed",
+        "at": 234.14,
+        "color": "green"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "box",
+      "to": "ec2",
+      "at": 223.12
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 223.12
+    },
+    {
+     "file": "blip",
+     "at": 234.14
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b23",
+   "start": 248.62,
+   "end": 264.7,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 2,
+   "title": "Too Many Database Connections",
+   "scene": "Paper",
+   "props": {
+    "heading": "What We Can Learn From Instagram",
+    "principles": [
+     "Start simple, don’t over-engineer early",
+     "Manage your database connections",
+     "Separate reads from writes",
+     "Know vertical partitioning",
+     "Understand database sharding",
+     "Think carefully about ID generation"
+    ],
+    "index": 2,
+    "writeAt": 250.46
+   },
+   "transition": "zoom-through",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 248.67
+    },
+    {
+     "file": "paper",
+     "at": 250.46,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b24",
+   "start": 264.7,
+   "end": 281.28,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "STAGE 2 · DATABASE CONNECTIONS"
+   },
+   "transition": "fade",
+   "motion": "rise"
+  },
+  {
+   "id": "b25",
+   "start": 281.28,
+   "end": 290.78,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "More app servers",
+    "title": "Each server opens its own connections",
+    "nodes": [
+     {
+      "id": "a1",
+      "label": "App 1",
+      "icon": "server",
+      "x": 0.14,
+      "y": 0.2,
+      "at": 281.28
+     },
+     {
+      "id": "a2",
+      "label": "App 2",
+      "icon": "server",
+      "x": 0.14,
+      "y": 0.5,
+      "at": 281.38
+     },
+     {
+      "id": "a3",
+      "label": "App 3",
+      "icon": "server",
+      "x": 0.14,
+      "y": 0.8,
+      "at": 281.47999999999996
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.72,
+      "y": 0.5,
+      "w": 220,
+      "at": 281.28
+     }
+    ],
+    "edges": [
+     {
+      "from": "a1",
+      "to": "pg",
+      "at": 286.2
+     },
+     {
+      "from": "a2",
+      "to": "pg",
+      "at": 286.3
+     },
+     {
+      "from": "a3",
+      "to": "pg",
+      "at": 286.4
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 286.2
+    }
+   ],
+   "motion": "push-in"
+  },
+  {
+   "id": "b26",
+   "start": 290.78,
+   "end": 351.22,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Gauges",
+   "props": {
+    "kicker": "Growing fast",
+    "title": "Connections climbing into the thousands",
+    "items": [
+     {
+      "label": "Active queries",
+      "at": 290.97999999999996,
+      "to": 0.2
+     },
+     {
+      "label": "Idle connections",
+      "at": 291.17999999999995,
+      "to": 0.9,
+      "redAt": 330.68
+     }
+    ],
+    "footer": {
+     "text": "Most of them aren’t even doing anything.",
+     "at": 334.88
+    }
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "riser",
+     "at": 330.38
+    },
+    {
+     "file": "blip",
+     "at": 334.88
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b27",
+   "start": 351.22,
+   "end": 429.74,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Connection pooling",
+    "title": "PgBouncer sits in the middle",
+    "nodes": [
+     {
+      "id": "a1",
+      "label": "App 1",
+      "icon": "server",
+      "x": 0.1,
+      "y": 0.2,
+      "at": 351.22
+     },
+     {
+      "id": "a2",
+      "label": "App 2",
+      "icon": "server",
+      "x": 0.1,
+      "y": 0.5,
+      "at": 351.32000000000005
+     },
+     {
+      "id": "a3",
+      "label": "App 3",
+      "icon": "server",
+      "x": 0.1,
+      "y": 0.8,
+      "at": 351.42
+     },
+     {
+      "id": "pgb",
+      "label": "PgBouncer",
+      "sub": "pooled connections",
+      "icon": "queue",
+      "x": 0.5,
+      "y": 0.5,
+      "w": 220,
+      "at": 368.09,
+      "logo": "postgres"
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.86,
+      "y": 0.5,
+      "w": 220,
+      "at": 368.19
+     }
+    ],
+    "edges": [
+     {
+      "from": "a1",
+      "to": "pgb"
+     },
+     {
+      "from": "a2",
+      "to": "pgb"
+     },
+     {
+      "from": "a3",
+      "to": "pgb"
+     },
+     {
+      "from": "pgb",
+      "to": "pg"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "a1",
+       "pgb",
+       "pg"
+      ],
+      "from": 368.39,
+      "to": 400.0,
+      "every": 0.7
+     },
+     {
+      "path": [
+       "a2",
+       "pgb",
+       "pg"
+      ],
+      "from": 368.59,
+      "to": 400.0,
+      "every": 0.7
+     },
+     {
+      "path": [
+       "a3",
+       "pgb",
+       "pg"
+      ],
+      "from": 368.78999999999996,
+      "to": 400.0,
+      "every": 0.7
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 368.09
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b28",
+   "start": 429.74,
+   "end": 437.54,
+   "kind": "title",
+   "layout": "split",
+   "motion": "split-words",
+   "kicker": "The rule",
+   "title": "More app servers ≠ unlimited database connections.",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 429.94
+    }
+   ]
+  },
+  {
+   "id": "b29",
+   "start": 437.54,
+   "end": 445.52,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "parallax"
+  },
+  {
+   "id": "b30",
+   "start": 445.52,
+   "end": 460.96,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 3,
+   "title": "Too Many Reads Were Slowing Down the Database",
+   "scene": "Paper",
+   "props": {
+    "heading": "What We Can Learn From Instagram",
+    "principles": [
+     "Start simple, don’t over-engineer early",
+     "Manage your database connections",
+     "Separate reads from writes",
+     "Know vertical partitioning",
+     "Understand database sharding",
+     "Think carefully about ID generation"
+    ],
+    "index": 3,
+    "writeAt": 446.76
+   },
+   "transition": "wipe",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 445.57
+    },
+    {
+     "file": "paper",
+     "at": 446.76,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b31",
+   "start": 460.96,
+   "end": 480.58,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "STAGE 3 · TOO MANY READS"
+   },
+   "transition": "fade",
+   "motion": "build"
+  },
+  {
+   "id": "b32",
+   "start": 480.58,
+   "end": 528.5,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "Reads vs writes",
+    "title": "Reads are far more frequent",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "One upload",
+        "icon": "bolt",
+        "at": 486.16
+       },
+       {
+        "text": "Thousands of views",
+        "icon": "users",
+        "at": 489.08
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 486.16
+    },
+    {
+     "file": "pop",
+     "at": 489.08
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b33",
+   "start": 528.5,
+   "end": 605.94,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Read replicas",
+    "title": "Primary writes, replicas read",
+    "nodes": [
+     {
+      "id": "app",
+      "label": "Application",
+      "icon": "server",
+      "x": 0.14,
+      "y": 0.5,
+      "at": 528.5
+     },
+     {
+      "id": "p",
+      "label": "Primary",
+      "sub": "writes",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.55,
+      "y": 0.2,
+      "at": 528.5
+     },
+     {
+      "id": "r1",
+      "label": "Replica",
+      "sub": "reads",
+      "icon": "db",
+      "x": 0.88,
+      "y": 0.2,
+      "at": 532.54
+     },
+     {
+      "id": "r2",
+      "label": "Replica",
+      "sub": "reads",
+      "icon": "db",
+      "x": 0.88,
+      "y": 0.8,
+      "at": 532.64,
+      "tags": [
+       {
+        "text": "small replication delay",
+        "at": 591.06,
+        "color": "amber"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "app",
+      "to": "p"
+     },
+     {
+      "from": "p",
+      "to": "r1",
+      "dashed": true,
+      "label": "replicate"
+     },
+     {
+      "from": "p",
+      "to": "r2",
+      "dashed": true
+     },
+     {
+      "from": "app",
+      "to": "r1",
+      "color": "cyan"
+     },
+     {
+      "from": "app",
+      "to": "r2",
+      "color": "cyan"
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 532.54
+    },
+    {
+     "file": "blip",
+     "at": 591.06
+    }
+   ],
+   "motion": "rise"
+  },
+  {
+   "id": "b34",
+   "start": 605.94,
+   "end": 689.16,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Caching",
+    "title": "Memcached checks before the database",
+    "nodes": [
+     {
+      "id": "app",
+      "label": "Application",
+      "icon": "server",
+      "x": 0.14,
+      "y": 0.5,
+      "at": 605.94
+     },
+     {
+      "id": "mc",
+      "label": "Memcached",
+      "icon": "bolt",
+      "logo": "redis",
+      "x": 0.55,
+      "y": 0.3,
+      "at": 609.02
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.88,
+      "y": 0.72,
+      "at": 609.12
+     }
+    ],
+    "edges": [
+     {
+      "from": "app",
+      "to": "mc",
+      "label": "check cache"
+     },
+     {
+      "from": "mc",
+      "to": "pg",
+      "dashed": true,
+      "label": "on miss",
+      "at": 656.16
+     }
+    ],
+    "notes": [
+     {
+      "text": "hit → cached result",
+      "at": 652.1,
+      "x": 0.55,
+      "y": 0.05,
+      "color": "green",
+      "size": 26
+     },
+     {
+      "text": "miss → fetch + store",
+      "at": 656.16,
+      "x": 0.75,
+      "y": 0.95,
+      "color": "amber",
+      "size": 26
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 609.02
+    },
+    {
+     "file": "blip",
+     "at": 652.1
+    },
+    {
+     "file": "blip",
+     "at": 656.16
+    }
+   ],
+   "motion": "push-in"
+  },
+  {
+   "id": "b35",
+   "start": 689.16,
+   "end": 713.04,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "Progress so far",
+    "title": "Reads are handled — but writes remain",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "Read replicas distribute queries",
+        "icon": "db",
+        "at": 689.4599999999999,
+        "checkAt": 690.06
+       },
+       {
+        "text": "Caching avoids repeat reads",
+        "icon": "bolt",
+        "at": 690.26,
+        "checkAt": 690.86
+       },
+       {
+        "text": "Primary still struggles with writes",
+        "icon": "question",
+        "at": 703.78,
+        "color": "red"
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 690.06
+    },
+    {
+     "file": "blip",
+     "at": 690.86
+    },
+    {
+     "file": "shutter",
+     "at": 703.78,
+     "volume": 0.6
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b36",
+   "start": 713.04,
+   "end": 719.3,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 4,
+   "title": "The Photos Table Became Too Large",
+   "scene": "Paper",
+   "props": {
+    "heading": "What We Can Learn From Instagram",
+    "principles": [
+     "Start simple, don’t over-engineer early",
+     "Manage your database connections",
+     "Separate reads from writes",
+     "Know vertical partitioning",
+     "Understand database sharding",
+     "Think carefully about ID generation"
+    ],
+    "index": 4,
+    "writeAt": 713.94
+   },
+   "transition": "zoom-through",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 713.09
+    },
+    {
+     "file": "paper",
+     "at": 713.94,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b37",
+   "start": 719.3,
+   "end": 737.7,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "STAGE 4 · THE PHOTOS TABLE"
+   },
+   "transition": "fade",
+   "motion": "pan-right"
+  },
+  {
+   "id": "b38",
+   "start": 737.7,
+   "end": 792.02,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Images vs metadata",
+    "title": "Images are stored separately",
+    "nodes": [
+     {
+      "id": "files",
+      "label": "Image files",
+      "icon": "box",
+      "x": 0.16,
+      "y": 0.4,
+      "at": 737.7
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "sub": "metadata only",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.78,
+      "y": 0.4,
+      "w": 240,
+      "at": 743.24,
+      "tags": [
+       {
+        "text": "IDs · ownership · captions",
+        "at": 747.72,
+        "color": "cyan"
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 743.24
+    }
+   ],
+   "motion": "parallax"
+  },
+  {
+   "id": "b39",
+   "start": 792.02,
+   "end": 858.6,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Vertical partitioning",
+    "title": "Split by type of data",
+    "groups": [
+     {
+      "label": "Main database",
+      "x": 0.0,
+      "y": 0.04,
+      "w": 0.46,
+      "h": 0.92,
+      "at": 792.02
+     },
+     {
+      "label": "Photo database",
+      "x": 0.54,
+      "y": 0.04,
+      "w": 0.46,
+      "h": 0.92,
+      "at": 809.2,
+      "color": "amber"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "main",
+      "label": "Users, comments, likes",
+      "icon": "users",
+      "x": 0.23,
+      "y": 0.5,
+      "w": 240,
+      "at": 792.02
+     },
+     {
+      "id": "photo",
+      "label": "Photo metadata",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.77,
+      "y": 0.5,
+      "w": 240,
+      "at": 809.2
+     },
+     {
+      "id": "app",
+      "label": "Django routing",
+      "icon": "django",
+      "x": 0.5,
+      "y": 0.92,
+      "w": 220,
+      "at": 822.68,
+      "logo": "django"
+     }
+    ],
+    "edges": [
+     {
+      "from": "app",
+      "to": "main"
+     },
+     {
+      "from": "app",
+      "to": "photo"
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 809.2
+    }
+   ],
+   "motion": "build"
+  },
+  {
+   "id": "b40",
+   "start": 858.6,
+   "end": 871.32,
+   "kind": "stat",
+   "layout": "anim",
+   "motion": "count-up",
+   "kicker": "Mike Krieger, 2012 presentation",
+   "prefix": "",
+   "value": 60,
+   "suffix": " GB",
+   "label": "photo database size",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 865.62
+    }
+   ]
+  },
+  {
+   "id": "b41",
+   "start": 871.32,
+   "end": 873.32,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "drift"
+  },
+  {
+   "id": "b42",
+   "start": 873.32,
+   "end": 898.38,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Gauges",
+   "props": {
+    "kicker": "Closing in on the limit",
+    "title": "Photo DB vs. largest EC2 RAM",
+    "items": [
+     {
+      "label": "Photo database",
+      "at": 873.5200000000001,
+      "to": 0.88,
+      "value": "60 GB"
+     },
+     {
+      "label": "Largest EC2 RAM",
+      "at": 873.72,
+      "to": 1.0,
+      "value": "68 GB",
+      "redAt": 881.04
+     }
+    ],
+    "footer": {
+     "text": "They couldn’t just keep upgrading forever.",
+     "at": 894.84
+    }
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "riser",
+     "at": 880.74
+    },
+    {
+     "file": "blip",
+     "at": 894.84
+    }
+   ],
+   "motion": "rise"
+  },
+  {
+   "id": "b43",
+   "start": 898.38,
+   "end": 904.98,
+   "kind": "title",
+   "layout": "split",
+   "motion": "mask-up",
+   "kicker": "A hard limit",
+   "title": "At some point, one machine was no longer enough.",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 898.58
+    }
+   ]
+  },
+  {
+   "id": "b44",
+   "start": 904.98,
+   "end": 912.56,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 5,
+   "title": "One Database Wasn’t Enough: Sharding",
+   "scene": "Paper",
+   "props": {
+    "heading": "What We Can Learn From Instagram",
+    "principles": [
+     "Start simple, don’t over-engineer early",
+     "Manage your database connections",
+     "Separate reads from writes",
+     "Know vertical partitioning",
+     "Understand database sharding",
+     "Think carefully about ID generation"
+    ],
+    "index": 5,
+    "writeAt": 906.36
+   },
+   "transition": "wipe",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 905.03
+    },
+    {
+     "file": "paper",
+     "at": 906.36,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b45",
+   "start": 912.56,
+   "end": 948.96,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "STAGE 5 · SHARDING"
+   },
+   "transition": "fade",
+   "motion": "push-in"
+  },
+  {
+   "id": "b46",
+   "start": 948.96,
+   "end": 968.02,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Database sharding",
+    "title": "Split users across servers",
+    "nodes": [
+     {
+      "id": "u",
+      "label": "Users",
+      "icon": "users",
+      "x": 0.12,
+      "y": 0.5,
+      "at": 948.96
+     },
+     {
+      "id": "a",
+      "label": "Server A",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.68,
+      "y": 0.2,
+      "at": 949.1600000000001
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.68,
+      "y": 0.8,
+      "at": 958.28
+     }
+    ],
+    "edges": [
+     {
+      "from": "u",
+      "to": "a",
+      "label": "IDs 1-N"
+     },
+     {
+      "from": "u",
+      "to": "b",
+      "label": "IDs N+"
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 958.28
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b47",
+   "start": 968.02,
+   "end": 1022.36,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Adding a server",
+    "title": "Remapping is expensive",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "icon": "db",
+      "x": 0.15,
+      "y": 0.3,
+      "at": 968.02
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "icon": "db",
+      "x": 0.15,
+      "y": 0.75,
+      "at": 968.12
+     },
+     {
+      "id": "c",
+      "label": "New Server",
+      "icon": "db",
+      "x": 0.85,
+      "y": 0.5,
+      "w": 220,
+      "at": 984.98,
+      "failAt": 996.48
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "c",
+      "dashed": true,
+      "color": "red",
+      "at": 996.48
+     },
+     {
+      "from": "b",
+      "to": "c",
+      "dashed": true,
+      "color": "red",
+      "at": 996.48
+     }
+    ],
+    "notes": [
+     {
+      "text": "redistribute a huge amount of data",
+      "at": 996.78,
+      "x": 0.5,
+      "y": 0.95,
+      "color": "red",
+      "size": 28
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 996.48
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b48",
+   "start": 1022.36,
+   "end": 1074.84,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Instagram’s fix",
+    "title": "Thousands of logical shards, few physical servers",
+    "nodes": [
+     {
+      "id": "l1",
+      "label": "Shard 1-4",
+      "icon": "box",
+      "x": 0.12,
+      "y": 0.25,
+      "at": 1057.22
+     },
+     {
+      "id": "l2",
+      "label": "Shard 5-8",
+      "icon": "box",
+      "x": 0.12,
+      "y": 0.72,
+      "at": 1057.32
+     },
+     {
+      "id": "a",
+      "label": "Server A",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.82,
+      "y": 0.25,
+      "w": 220,
+      "at": 1057.22
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.82,
+      "y": 0.72,
+      "w": 220,
+      "at": 1070.98
+     }
+    ],
+    "edges": [
+     {
+      "from": "l1",
+      "to": "a"
+     },
+     {
+      "from": "l2",
+      "to": "b",
+      "at": 1070.98
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 1057.22
+    },
+    {
+     "file": "pop",
+     "at": 1070.98
+    }
+   ],
+   "motion": "parallax"
+  },
+  {
+   "id": "b49",
+   "start": 1074.84,
+   "end": 1126.1,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Growing without remapping everything",
+    "title": "Move shards, update the mapping",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "icon": "db",
+      "x": 0.14,
+      "y": 0.2,
+      "at": 1074.84
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "icon": "db",
+      "x": 0.14,
+      "y": 0.75,
+      "at": 1074.9399999999998
+     },
+     {
+      "id": "s",
+      "label": "Shards 7-8",
+      "icon": "box",
+      "x": 0.5,
+      "y": 0.75,
+      "at": 1075.04,
+      "moveTo": {
+       "x": 0.86,
+       "y": 0.5,
+       "at": 1085.98,
+       "dur": 1.0
+      }
+     },
+     {
+      "id": "c",
+      "label": "Server C",
+      "icon": "db",
+      "x": 0.86,
+      "y": 0.5,
+      "w": 220,
+      "at": 1085.98
+     }
+    ],
+    "edges": [
+     {
+      "from": "b",
+      "to": "s"
+     },
+     {
+      "from": "s",
+      "to": "c",
+      "at": 1086.98
+     }
+    ],
+    "notes": [
+     {
+      "text": "only the mapping changes",
+      "at": 1092.6,
+      "x": 0.5,
+      "y": 0.95,
+      "color": "green",
+      "size": 28
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "whoosh",
+     "at": 1085.98
+    },
+    {
+     "file": "blip",
+     "at": 1092.6
+    }
+   ],
+   "motion": "build"
+  },
+  {
+   "id": "b50",
+   "start": 1126.1,
+   "end": 1148.06,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "LOGICAL SHARDS LIVE IN POSTGRESQL SCHEMAS"
+   },
+   "transition": "fade",
+   "motion": "drift"
+  },
+  {
+   "id": "b51",
+   "start": 1148.06,
+   "end": 1167.58,
+   "kind": "title",
+   "layout": "split",
+   "motion": "split-words",
+   "kicker": "A system design lesson",
+   "title": "Don’t tie your data distribution to your server count.",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 1148.26
+    }
+   ]
+  },
+  {
+   "id": "b52",
+   "start": 1167.58,
+   "end": 1178.24,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "rise"
+  },
+  {
+   "id": "b53",
+   "start": 1178.24,
+   "end": 1192.06,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 6,
+   "title": "Generating Unique IDs Across Multiple Databases",
+   "scene": "Paper",
+   "props": {
+    "heading": "What We Can Learn From Instagram",
+    "principles": [
+     "Start simple, don’t over-engineer early",
+     "Manage your database connections",
+     "Separate reads from writes",
+     "Know vertical partitioning",
+     "Understand database sharding",
+     "Think carefully about ID generation"
+    ],
+    "index": 6,
+    "writeAt": 1179.68
+   },
+   "transition": "wipe",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 1178.29
+    },
+    {
+     "file": "paper",
+     "at": 1179.68,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b54",
+   "start": 1192.06,
+   "end": 1217.62,
+   "kind": "code",
+   "layout": "explain",
+   "motion": "type-code",
+   "fileName": "schema.sql",
+   "code": "CREATE TABLE photos (\n  id SERIAL PRIMARY KEY,\n  owner_id BIGINT,\n  caption TEXT\n);\n-- every new row:\n-- next available number",
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 1192.56
+    }
+   ]
+  },
+  {
+   "id": "b55",
+   "start": 1217.62,
+   "end": 1262.82,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Two shards, two sequences",
+    "title": "Both generate ID 1",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Server A",
+      "icon": "db",
+      "x": 0.18,
+      "y": 0.3,
+      "at": 1217.62,
+      "tags": [
+       {
+        "text": "photo → ID 1",
+        "at": 1233.16
+       }
+      ]
+     },
+     {
+      "id": "b",
+      "label": "Server B",
+      "icon": "db",
+      "x": 0.18,
+      "y": 0.75,
+      "at": 1217.7199999999998,
+      "tags": [
+       {
+        "text": "photo → ID 1",
+        "at": 1239.26
+       }
+      ],
+      "failAt": 1244.72
+     }
+    ],
+    "notes": [
+     {
+      "text": "two different photos, same ID",
+      "at": 1245.02,
+      "x": 0.65,
+      "y": 0.5,
+      "color": "red",
+      "size": 30
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 1233.16
+    },
+    {
+     "file": "shutter",
+     "at": 1244.72
+    }
+   ],
+   "motion": "push-in"
+  },
+  {
+   "id": "b56",
+   "start": 1262.82,
+   "end": 1377.82,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "IdBits",
+   "props": {
+    "barAt": 1263.12,
+    "timeAt": 1276.32,
+    "shardAt": 1293.96,
+    "seqAt": 1325.42
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 1276.32
+    },
+    {
+     "file": "pop",
+     "at": 1293.96
+    },
+    {
+     "file": "pop",
+     "at": 1325.42
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b57",
+   "start": 1377.82,
+   "end": 1474.52,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "No extra service",
+    "title": "Generated inside PostgreSQL itself",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "PL/pgSQL, no separate service",
+        "icon": "code",
+        "at": 1378.12,
+        "checkAt": 1402.16
+       },
+       {
+        "text": "IDs are roughly time-ordered",
+        "icon": "clock",
+        "at": 1446.62,
+        "checkAt": 1447.2199999999998
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 1402.16
+    },
+    {
+     "file": "blip",
+     "at": 1447.22
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b58",
+   "start": 1474.52,
+   "end": 1498.66,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Routing a request",
+    "title": "Shard ID → physical server",
+    "nodes": [
+     {
+      "id": "id",
+      "label": "Generated ID",
+      "sub": "shard bits",
+      "icon": "code",
+      "x": 0.14,
+      "y": 0.5,
+      "at": 1474.52
+     },
+     {
+      "id": "map",
+      "label": "Shard mapping",
+      "icon": "gear",
+      "x": 0.5,
+      "y": 0.5,
+      "at": 1474.82
+     },
+     {
+      "id": "srv",
+      "label": "Physical server",
+      "icon": "db",
+      "logo": "postgres",
+      "x": 0.86,
+      "y": 0.5,
+      "at": 1481.68
+     }
+    ],
+    "edges": [
+     {
+      "from": "id",
+      "to": "map"
+     },
+     {
+      "from": "map",
+      "to": "srv"
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 1481.68
+    }
+   ],
+   "motion": "parallax"
+  },
+  {
+   "id": "b59",
+   "start": 1498.66,
+   "end": 1506.42,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "build"
+  },
+  {
+   "id": "b60",
+   "start": 1506.42,
+   "end": 1541.86,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Ladder",
+   "props": {
+    "step": 4,
+    "title": "From one machine to a real architecture",
+    "items": [
+     {
+      "text": "Multiple app servers",
+      "icon": "server",
+      "at": 1506.6200000000001
+     },
+     {
+      "text": "Caching layers",
+      "icon": "bolt",
+      "at": 1506.8200000000002
+     },
+     {
+      "text": "Read replicas",
+      "icon": "db",
+      "at": 1507.02
+     },
+     {
+      "text": "Thousands of logical shards",
+      "icon": "gear",
+      "at": 1507.22
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 1506.62
+    },
+    {
+     "file": "pop",
+     "at": 1506.82
+    },
+    {
+     "file": "pop",
+     "at": 1507.02
+    },
+    {
+     "file": "pop",
+     "at": 1507.22
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b61",
+   "start": 1541.86,
+   "end": 1552.46,
+   "kind": "stat",
+   "layout": "anim",
+   "motion": "count-up",
+   "kicker": "December 2012",
+   "prefix": ">",
+   "value": 25,
+   "suffix": " uploads/s",
+   "label": "and 90 likes every second",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 1545.16
+    }
+   ]
+  },
+  {
+   "id": "b62",
+   "start": 1552.46,
+   "end": 1562.08,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "rise"
+  },
+  {
+   "id": "b63",
+   "start": 1562.08,
+   "end": 1576.8,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "Still, PostgreSQL stayed primary",
+    "title": "New tools for specific workloads",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "Cassandra for specific workloads",
+        "icon": "db",
+        "logo": "mongodb",
+        "at": 1567.3
+       },
+       {
+        "text": "PostgreSQL stayed the primary database",
+        "icon": "db",
+        "logo": "postgres",
+        "at": 1568.1,
+        "color": "green"
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 1567.3
+    }
+   ],
+   "motion": "push-in"
+  },
+  {
+   "id": "b64",
+   "start": 1576.8,
+   "end": 1589.9,
+   "kind": "title",
+   "layout": "split",
+   "motion": "blur-in",
+   "kicker": "The real lesson",
+   "title": "You don’t need to replace your tech just because you’re growing.",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 1577.0
+    }
+   ]
+  },
+  {
+   "id": "b65",
+   "start": 1589.9,
+   "end": 1599.06,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "pan-left"
+  },
+  {
+   "id": "b66",
+   "start": 1599.06,
+   "end": 1681.06,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Paper",
+   "props": {
+    "heading": "What We Can Learn From Instagram",
+    "principles": [
+     "Start simple, don’t over-engineer early",
+     "Manage your database connections",
+     "Separate reads from writes",
+     "Know vertical partitioning",
+     "Understand database sharding",
+     "Think carefully about ID generation"
+    ],
+    "index": 0,
+    "checks": [
+     1607.86,
+     1616.94,
+     1628.76,
+     1647.94,
+     1649.48,
+     1666.52
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 1599.11
+    },
+    {
+     "file": "blip",
+     "at": 1607.86
+    },
+    {
+     "file": "blip",
+     "at": 1616.94
+    },
+    {
+     "file": "blip",
+     "at": 1628.76
+    },
+    {
+     "file": "blip",
+     "at": 1647.94
+    },
+    {
+     "file": "blip",
+     "at": 1649.48
+    },
+    {
+     "file": "blip",
+     "at": 1666.52
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b67",
+   "start": 1681.06,
+   "end": 1692.28,
+   "kind": "title",
+   "layout": "split",
+   "motion": "split-words",
+   "kicker": "The biggest lesson",
+   "title": "Don’t look for a new database — find the real cause.",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 1681.26
+    }
+   ]
+  },
+  {
+   "id": "b68",
+   "start": 1692.28,
+   "end": 1717.98,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "iris",
+   "motion": "parallax"
+  },
+  {
+   "id": "b69",
+   "start": 1717.98,
+   "end": 1738.51,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Subscribe",
+   "props": {
+    "subAt": 1720.34,
+    "askAt": 1724.48,
+    "byeAt": 1731.46,
+    "question": "Which part of Instagram’s architecture did you find the most interesting?"
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 1720.34
+    },
+    {
+     "file": "blip",
+     "at": 1721.74
+    },
+    {
+     "file": "pop",
+     "at": 1724.48
+    }
+   ],
+   "motion": "build"
+  }
+ ]
+}

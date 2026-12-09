@@ -1,0 +1,112 @@
+Bundling…
+Downloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell
+Customize this behavior by adding a onBrowserDownload function to selectComposition().
+Downloading from: https://storage.googleapis.com/chrome-for-testing-public/157.0.8080.0/win64/chrome-headless-shell-win64.zip
+Downloading Chrome Headless Shell - 9.5 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 19.1 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 28.6 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 38.2 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 47.7 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 57.3 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 66.8 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 76.4 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 85.9 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 95.5 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 105 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 114.6 Mb/120.1 Mb
+Downloading Chrome Headless Shell - 120.1 Mb/120.1 Mb
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\start-0.0s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b01-4.2s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b02-11.6s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b03-19.6s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b04-39.3s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b05-59.7s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b06-71.8s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b07-82.3s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b08-87.7s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b09-93.7s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b10-100.1s.jpg
+D:\ADIL YOUTUBE VIDEO\claude_video_edit\regular-video-studio\out\check\instagram-postgresql-scaling\16x9\b11-106.1s.jpg
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+SymbolicateableError: Beat b12: custom scene "quote" is not exported from scenes.tsx
+    at CustomBeat (http://localhost:3000/bundle.js:11458:11)
+    at renderWithHooks (http://localhost:3000/bundle.js:18257:21)
+    at updateFunctionComponent (http://localhost:3000/bundle.js:20403:15)
+    at beginWork (http://localhost:3000/bundle.js:21379:14)
+    at performUnitOfWork (http://localhost:3000/bundle.js:25211:14)
+    at workLoopSync (http://localhost:3000/bundle.js:25088:37)
+    at renderRootSync (http://localhost:3000/bundle.js:25069:7)
+    at performWorkOnRoot (http://localhost:3000/bundle.js:24634:40)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/bundle.js:25984:3)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/bundle.js:31062:44) {
+  stackFrame: [
+    {
+      columnNumber: 10,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'CustomBeat',
+      lineNumber: 11457
+    },
+    {
+      columnNumber: 20,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'renderWithHooks',
+      lineNumber: 18256
+    },
+    {
+      columnNumber: 14,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'updateFunctionComponent',
+      lineNumber: 20402
+    },
+    {
+      columnNumber: 13,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'beginWork',
+      lineNumber: 21378
+    },
+    {
+      columnNumber: 13,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'performUnitOfWork',
+      lineNumber: 25210
+    },
+    {
+      columnNumber: 36,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'workLoopSync',
+      lineNumber: 25087
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'renderRootSync',
+      lineNumber: 25068
+    },
+    {
+      columnNumber: 39,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'performWorkOnRoot',
+      lineNumber: 24633
+    },
+    {
+      columnNumber: 2,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'performWorkOnRootViaSchedulerTask',
+      lineNumber: 25983
+    },
+    {
+      columnNumber: 43,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'performWorkUntilDeadline',
+      lineNumber: 31061
+    }
+  ],
+  delayRenderCall: null,
+  frame: null,
+  chunk: null
+}
+
+Node.js v24.19.0

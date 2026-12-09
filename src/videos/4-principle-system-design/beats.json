@@ -1,0 +1,3586 @@
+{
+ "title": "4 System Design Principles Every Developer Should Know",
+ "language": "en",
+ "voiceover": "audio/voiceover.mp3",
+ "music": null,
+ "captions": true,
+ "sfxVolume": 0.5,
+ "background": "cream",
+ "face": {
+  "file": "video/face.mp4",
+  "focusX": 0.47,
+  "focusY": 0.4,
+  "talkY": 0.46,
+  "cornerZoom": 1.15,
+  "cornerShape": "square",
+  "aspect": 1.5389
+ },
+ "beats": [
+  {
+   "id": "b01",
+   "start": 0.0,
+   "end": 31.54,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "cut",
+   "motion": "build"
+  },
+  {
+   "id": "b02",
+   "start": 31.54,
+   "end": 45.02,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "NameCard",
+   "props": {
+    "name": "Adil",
+    "role": "Software Developer",
+    "chips": [
+     {
+      "text": "Worked with companies worldwide",
+      "icon": "globe",
+      "at": 34.88
+     },
+     {
+      "text": "Products serving 100,000s of users",
+      "icon": "users",
+      "at": 40.38
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 34.88
+    },
+    {
+     "file": "pop",
+     "at": 40.38
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b03",
+   "start": 45.02,
+   "end": 66.46,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "In this video",
+    "title": "4 principles from real-world apps",
+    "columns": 2,
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "Scaling your infrastructure",
+        "icon": "chart",
+        "at": 55.44
+       },
+       {
+        "text": "Handling failures",
+        "icon": "shield",
+        "at": 57.92
+       },
+       {
+        "text": "Optimizing costs",
+        "icon": "money",
+        "at": 59.38
+       },
+       {
+        "text": "Better architecture decisions",
+        "icon": "gear",
+        "at": 61.1
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 55.44
+    },
+    {
+     "file": "pop",
+     "at": 57.92
+    },
+    {
+     "file": "pop",
+     "at": 59.38
+    },
+    {
+     "file": "pop",
+     "at": 61.1
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b04",
+   "start": 66.46,
+   "end": 68.08,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {},
+   "transition": "fade",
+   "motion": "rise"
+  },
+  {
+   "id": "b05",
+   "start": 68.08,
+   "end": 76.28,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 1,
+   "title": "Keep Your Architecture Simple",
+   "scene": "Paper",
+   "props": {
+    "heading": "4 Principles of System Design",
+    "principles": [
+     "Keep your architecture simple",
+     "Find & fix single points of failure",
+     "Upgrade your architecture as you grow",
+     "Don’t over-depend on managed services"
+    ],
+    "index": 1,
+    "writeAt": 70.52,
+    "headAt": 68.68
+   },
+   "transition": "wipe",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 68.13
+    },
+    {
+     "file": "paper",
+     "at": 70.52,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b06",
+   "start": 76.28,
+   "end": 87.44,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "PRINCIPLE 1 · KEEP IT SIMPLE"
+   },
+   "transition": "fade",
+   "motion": "push-in"
+  },
+  {
+   "id": "b07",
+   "start": 87.44,
+   "end": 104.16,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "We love new tools",
+    "title": "Let’s add one more service…",
+    "nodes": [
+     {
+      "id": "api",
+      "label": "Backend",
+      "icon": "server",
+      "x": 0.5,
+      "y": 0.48,
+      "at": 87.44
+     },
+     {
+      "id": "redis",
+      "label": "Redis",
+      "sub": "caching",
+      "icon": "bolt",
+      "x": 0.16,
+      "y": 0.16,
+      "at": 87.872,
+      "logo": "redis"
+     },
+     {
+      "id": "dyn",
+      "label": "DynamoDB",
+      "sub": "some data",
+      "icon": "db",
+      "x": 0.84,
+      "y": 0.16,
+      "at": 90.04,
+      "logo": "dynamodb"
+     },
+     {
+      "id": "kafka",
+      "label": "Kafka",
+      "sub": "background jobs",
+      "icon": "queue",
+      "x": 0.16,
+      "y": 0.82,
+      "at": 93.16,
+      "logo": "kafka"
+     },
+     {
+      "id": "other",
+      "label": "Another service",
+      "sub": "something else",
+      "icon": "box",
+      "x": 0.84,
+      "y": 0.82,
+      "at": 96.2
+     }
+    ],
+    "edges": [
+     {
+      "from": "api",
+      "to": "redis"
+     },
+     {
+      "from": "api",
+      "to": "dyn"
+     },
+     {
+      "from": "api",
+      "to": "kafka"
+     },
+     {
+      "from": "api",
+      "to": "other"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "api",
+       "redis"
+      ],
+      "from": 88.372,
+      "to": 104.16,
+      "every": 1.1
+     },
+     {
+      "path": [
+       "api",
+       "dyn"
+      ],
+      "from": 90.54,
+      "to": 104.16,
+      "every": 1.3
+     },
+     {
+      "path": [
+       "api",
+       "kafka"
+      ],
+      "from": 93.66,
+      "to": 104.16,
+      "every": 1.2
+     },
+     {
+      "path": [
+       "api",
+       "other"
+      ],
+      "from": 96.7,
+      "to": 104.16,
+      "every": 1.4
+     }
+    ],
+    "notes": [
+     {
+      "text": "Looks great on the whiteboard",
+      "at": 99.2,
+      "x": 0.5,
+      "y": 0.0,
+      "color": "green",
+      "size": 28
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 87.87
+    },
+    {
+     "file": "pop",
+     "at": 90.04
+    },
+    {
+     "file": "pop",
+     "at": 93.16
+    },
+    {
+     "file": "pop",
+     "at": 96.2
+    },
+    {
+     "file": "blip",
+     "at": 99.2
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b08",
+   "start": 104.16,
+   "end": 125.72,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "In production",
+    "title": "Every service is more work",
+    "nodes": [
+     {
+      "id": "api",
+      "label": "Backend",
+      "icon": "server",
+      "x": 0.08,
+      "y": 0.3,
+      "w": 200,
+      "at": 104.16,
+      "failAt": 118.2
+     },
+     {
+      "id": "redis",
+      "label": "Redis",
+      "icon": "bolt",
+      "x": 0.33,
+      "y": 0.3,
+      "w": 210,
+      "at": 104.16,
+      "tags": [
+       {
+        "text": "monitor",
+        "at": 112.04,
+        "color": "cyan"
+       },
+       {
+        "text": "maintain",
+        "at": 113.04,
+        "color": "cyan"
+       },
+       {
+        "text": "troubleshoot",
+        "at": 114.52
+       }
+      ],
+      "logo": "redis"
+     },
+     {
+      "id": "dyn",
+      "label": "DynamoDB",
+      "icon": "db",
+      "x": 0.545,
+      "y": 0.3,
+      "w": 210,
+      "at": 104.25999999999999,
+      "tags": [
+       {
+        "text": "monitor",
+        "at": 112.12,
+        "color": "cyan"
+       },
+       {
+        "text": "maintain",
+        "at": 113.12,
+        "color": "cyan"
+       },
+       {
+        "text": "troubleshoot",
+        "at": 114.6
+       }
+      ],
+      "failAt": 124.08,
+      "logo": "dynamodb"
+     },
+     {
+      "id": "kafka",
+      "label": "Kafka",
+      "icon": "queue",
+      "x": 0.76,
+      "y": 0.3,
+      "w": 210,
+      "at": 104.36,
+      "tags": [
+       {
+        "text": "monitor",
+        "at": 112.2,
+        "color": "cyan"
+       },
+       {
+        "text": "maintain",
+        "at": 113.2,
+        "color": "cyan"
+       },
+       {
+        "text": "troubleshoot",
+        "at": 114.67999999999999
+       }
+      ],
+      "logo": "kafka"
+     },
+     {
+      "id": "other",
+      "label": "Another service",
+      "icon": "box",
+      "x": 0.9750000000000001,
+      "y": 0.3,
+      "w": 210,
+      "at": 104.46,
+      "tags": [
+       {
+        "text": "monitor",
+        "at": 112.28,
+        "color": "cyan"
+       },
+       {
+        "text": "maintain",
+        "at": 113.28,
+        "color": "cyan"
+       },
+       {
+        "text": "troubleshoot",
+        "at": 114.75999999999999
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "api",
+      "to": "redis",
+      "failAt": 119.96
+     },
+     {
+      "from": "redis",
+      "to": "dyn"
+     },
+     {
+      "from": "dyn",
+      "to": "kafka"
+     },
+     {
+      "from": "kafka",
+      "to": "other"
+     }
+    ],
+    "notes": [
+     {
+      "text": "servers go down · networks fail · outages",
+      "at": 118.2,
+      "x": 0.5,
+      "y": 0.95,
+      "color": "red",
+      "size": 30,
+      "logo": "go"
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 112.04
+    },
+    {
+     "file": "blip",
+     "at": 113.04
+    },
+    {
+     "file": "blip",
+     "at": 114.52
+    },
+    {
+     "file": "shutter",
+     "at": 118.2
+    },
+    {
+     "file": "shutter",
+     "at": 119.96
+    },
+    {
+     "file": "shutter",
+     "at": 124.08
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b09",
+   "start": 125.72,
+   "end": 135.7,
+   "kind": "title",
+   "layout": "split",
+   "motion": "mask-up",
+   "kicker": "Ask yourself",
+   "title": "Can I handle this with something I already have?",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 125.92
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "start": 135.7,
+   "end": 149.06,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "A practical example",
+    "title": "Your backend at peak hours",
+    "nodes": [
+     {
+      "id": "u",
+      "label": "Users",
+      "icon": "users",
+      "x": 0.12,
+      "y": 0.45,
+      "w": 200,
+      "at": 135.89999999999998
+     },
+     {
+      "id": "api",
+      "label": "Backend",
+      "icon": "server",
+      "x": 0.62,
+      "y": 0.45,
+      "w": 240,
+      "at": 138.44,
+      "pulse": true,
+      "tags": [
+       {
+        "text": "needs rate limiting",
+        "at": 147.52,
+        "color": "amber"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "u",
+      "to": "api"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "u",
+       "api"
+      ],
+      "from": 138.84,
+      "to": 141.18,
+      "every": 0.6
+     },
+     {
+      "path": [
+       "u",
+       "api"
+      ],
+      "from": 141.18,
+      "to": 149.06,
+      "every": 0.14,
+      "hop": 0.9
+     }
+    ],
+    "notes": [
+     {
+      "text": "~500 requests / second",
+      "at": 141.18,
+      "x": 0.4,
+      "y": 0.85,
+      "color": "amber",
+      "size": 40
+     },
+     {
+      "text": "peak hours",
+      "at": 144.12,
+      "x": 0.4,
+      "y": 0.05,
+      "color": "cyan",
+      "size": 26
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 141.18
+    },
+    {
+     "file": "pop",
+     "at": 147.52
+    }
+   ],
+   "motion": "parallax"
+  },
+  {
+   "id": "b11",
+   "start": 149.06,
+   "end": 160.2,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "The usual answer",
+    "title": "Add a Redis cluster",
+    "nodes": [
+     {
+      "id": "u",
+      "label": "Users",
+      "icon": "users",
+      "x": 0.1,
+      "y": 0.45,
+      "w": 190,
+      "at": 149.06
+     },
+     {
+      "id": "api",
+      "label": "Backend",
+      "sub": "rate limiter",
+      "icon": "server",
+      "x": 0.45,
+      "y": 0.45,
+      "at": 149.36
+     },
+     {
+      "id": "redis",
+      "label": "Redis cluster",
+      "icon": "bolt",
+      "x": 0.82,
+      "y": 0.45,
+      "at": 154.38,
+      "tags": [
+       {
+        "text": "request counts ++",
+        "at": 158.56
+       }
+      ],
+      "logo": "redis"
+     }
+    ],
+    "edges": [
+     {
+      "from": "u",
+      "to": "api"
+     },
+     {
+      "from": "api",
+      "to": "redis",
+      "label": "INCR"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "u",
+       "api",
+       "redis"
+      ],
+      "from": 149.56,
+      "to": 160.2,
+      "every": 0.45,
+      "hop": 0.6
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 154.38
+    }
+   ],
+   "motion": "build"
+  },
+  {
+   "id": "b12",
+   "start": 160.2,
+   "end": 171.58,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "But wait",
+    "title": "Already using PostgreSQL?",
+    "nodes": [
+     {
+      "id": "api",
+      "label": "Backend",
+      "icon": "server",
+      "x": 0.15,
+      "y": 0.5,
+      "at": 160.2
+     },
+     {
+      "id": "redis",
+      "label": "Redis cluster",
+      "icon": "bolt",
+      "x": 0.72,
+      "y": 0.18,
+      "at": 160.2,
+      "greyAt": 164.98,
+      "logo": "redis"
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "icon": "db",
+      "x": 0.72,
+      "y": 0.72,
+      "at": 160.6,
+      "litAt": 167.96,
+      "tags": [
+       {
+        "text": "Unlogged Tables",
+        "at": 169.92
+       }
+      ],
+      "logo": "postgres"
+     }
+    ],
+    "edges": [
+     {
+      "from": "api",
+      "to": "redis",
+      "dashed": true
+     },
+     {
+      "from": "api",
+      "to": "pg"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "api",
+       "pg"
+      ],
+      "from": 161.2,
+      "to": 171.58,
+      "every": 0.6
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 167.96
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b13",
+   "start": 171.58,
+   "end": 198.88,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "PostgreSQL",
+    "title": "Logged vs unlogged writes",
+    "nodes": [
+     {
+      "id": "w1",
+      "label": "Write",
+      "icon": "code",
+      "x": 0.08,
+      "y": 0.22,
+      "w": 170,
+      "at": 171.58
+     },
+     {
+      "id": "wal",
+      "label": "WAL",
+      "sub": "Write-Ahead Log",
+      "icon": "queue",
+      "x": 0.45,
+      "y": 0.22,
+      "at": 176.46,
+      "tags": [
+       {
+        "text": "crash recovery",
+        "at": 180.16,
+        "color": "green"
+       }
+      ]
+     },
+     {
+      "id": "t1",
+      "label": "Table",
+      "sub": "logged",
+      "icon": "db",
+      "x": 0.82,
+      "y": 0.22,
+      "at": 171.88000000000002
+     },
+     {
+      "id": "w2",
+      "label": "Write",
+      "icon": "code",
+      "x": 0.08,
+      "y": 0.78,
+      "w": 170,
+      "at": 183.72
+     },
+     {
+      "id": "t2",
+      "label": "Table",
+      "sub": "unlogged",
+      "icon": "db",
+      "x": 0.82,
+      "y": 0.78,
+      "at": 183.72,
+      "failAt": 196.72,
+      "tags": [
+       {
+        "text": "data cleared on restart",
+        "at": 196.72,
+        "color": "red"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "w1",
+      "to": "wal"
+     },
+     {
+      "from": "wal",
+      "to": "t1"
+     },
+     {
+      "from": "w2",
+      "to": "t2",
+      "label": "skips the WAL"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "w1",
+       "wal",
+       "t1"
+      ],
+      "from": 172.58,
+      "to": 198.88,
+      "every": 1.0,
+      "hop": 1.0
+     },
+     {
+      "path": [
+       "w2",
+       "t2"
+      ],
+      "from": 184.32,
+      "to": 196.72,
+      "every": 0.4,
+      "hop": 0.55,
+      "color": "green"
+     }
+    ],
+    "notes": [
+     {
+      "text": "faster ⚡",
+      "at": 187.4,
+      "x": 0.45,
+      "y": 0.62,
+      "color": "green"
+     },
+     {
+      "text": "PostgreSQL restarts",
+      "at": 192.58,
+      "x": 0.45,
+      "y": 0.5,
+      "color": "red",
+      "size": 26,
+      "logo": "postgres"
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 176.46
+    },
+    {
+     "file": "whoosh",
+     "at": 187.4
+    },
+    {
+     "file": "shutter",
+     "at": 196.72
+    }
+   ],
+   "motion": "rise"
+  },
+  {
+   "id": "b14",
+   "start": 198.88,
+   "end": 211.32,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "LOSE A FEW SECONDS OF COUNTS?"
+   },
+   "transition": "fade",
+   "motion": "push-in"
+  },
+  {
+   "id": "b15",
+   "start": 211.32,
+   "end": 230.62,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "PostgreSQL can handle it",
+    "title": "One less service",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "Another Redis cluster",
+        "icon": "bolt",
+        "at": 211.62,
+        "crossAt": 221.44,
+        "logo": "redis"
+       },
+       {
+        "text": "Less infrastructure to manage",
+        "icon": "gear",
+        "at": 224.56,
+        "checkAt": 225.16
+       },
+       {
+        "text": "Fewer things to monitor",
+        "icon": "chart",
+        "at": 226.84,
+        "checkAt": 227.44
+       },
+       {
+        "text": "One less monthly bill",
+        "icon": "money",
+        "at": 228.66,
+        "checkAt": 229.26
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 221.44,
+     "volume": 0.7
+    },
+    {
+     "file": "blip",
+     "at": 225.16
+    },
+    {
+     "file": "blip",
+     "at": 227.44
+    },
+    {
+     "file": "blip",
+     "at": 229.26
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b16",
+   "start": 230.62,
+   "end": 237.7,
+   "kind": "stat",
+   "layout": "anim",
+   "motion": "count-up",
+   "kicker": "Background jobs",
+   "prefix": "30–",
+   "value": 50,
+   "suffix": " jobs/s",
+   "label": "a moderate workload",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 235.28
+    },
+    {
+     "file": "blip",
+     "at": 236.68
+    }
+   ]
+  },
+  {
+   "id": "b17",
+   "start": 237.7,
+   "end": 241.56,
+   "kind": "custom",
+   "layout": "split",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "Not yet",
+    "title": "Right away?",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "Kafka",
+        "icon": "queue",
+        "at": 239.2,
+        "crossAt": 239.89999999999998,
+        "logo": "kafka"
+       },
+       {
+        "text": "RabbitMQ",
+        "icon": "queue",
+        "at": 240.08,
+        "crossAt": 240.68,
+        "logo": "rabbitmq"
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 239.9,
+     "volume": 0.6
+    },
+    {
+     "file": "shutter",
+     "at": 240.68,
+     "volume": 0.6
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b18",
+   "start": 241.56,
+   "end": 258.76,
+   "kind": "code",
+   "layout": "explain",
+   "motion": "type-code",
+   "fileName": "job-queue.sql",
+   "code": "BEGIN;\nSELECT id, payload\nFROM jobs\nWHERE status = 'pending'\nORDER BY created_at\nLIMIT 1\nFOR UPDATE SKIP LOCKED;\n-- process the job, then\nUPDATE jobs SET status = 'done' WHERE id = $1;\nCOMMIT;",
+   "highlights": [
+    {
+     "lines": [
+      7
+     ],
+     "at": 247.38
+    },
+    {
+     "lines": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "at": 250.9,
+     "color": "green"
+    }
+   ],
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 247.38
+    }
+   ]
+  },
+  {
+   "id": "b19",
+   "start": 258.76,
+   "end": 271.06,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "REDIS · KAFKA · RABBITMQ ARE GREAT TOOLS"
+   },
+   "transition": "fade",
+   "motion": "parallax"
+  },
+  {
+   "id": "b20",
+   "start": 271.06,
+   "end": 283.16,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Gauges",
+   "props": {
+    "kicker": "When to upgrade",
+    "title": "Wait for a real bottleneck",
+    "items": [
+     {
+      "label": "Database CPU",
+      "at": 271.36,
+      "to": 0.38,
+      "redAt": 274.94
+     },
+     {
+      "label": "Queue latency",
+      "at": 271.56,
+      "to": 0.3,
+      "redAt": 275.14
+     },
+     {
+      "label": "Request load",
+      "at": 271.76,
+      "to": 0.42,
+      "redAt": 275.34
+     }
+    ],
+    "footer": {
+     "text": "Until then, keep things simple.",
+     "at": 279.98
+    }
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "riser",
+     "at": 274.64
+    },
+    {
+     "file": "blip",
+     "at": 279.98
+    }
+   ],
+   "motion": "build"
+  },
+  {
+   "id": "b21",
+   "start": 283.16,
+   "end": 289.38,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 2,
+   "title": "Find and Fix Single Points of Failure",
+   "scene": "Paper",
+   "props": {
+    "heading": "4 Principles of System Design",
+    "principles": [
+     "Keep your architecture simple",
+     "Find & fix single points of failure",
+     "Upgrade your architecture as you grow",
+     "Don’t over-depend on managed services"
+    ],
+    "index": 2,
+    "writeAt": 285.12
+   },
+   "transition": "zoom-through",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 283.21
+    },
+    {
+     "file": "paper",
+     "at": 285.12,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b22",
+   "start": 289.38,
+   "end": 315.68,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Single point of failure · SPOF",
+    "title": "One part fails, everything fails",
+    "nodes": [
+     {
+      "id": "u",
+      "label": "Users",
+      "icon": "users",
+      "x": 0.08,
+      "y": 0.45,
+      "w": 180,
+      "at": 289.58
+     },
+     {
+      "id": "lb",
+      "label": "Load balancer",
+      "icon": "lb",
+      "x": 0.36,
+      "y": 0.45,
+      "at": 289.88,
+      "downAt": 306.44
+     },
+     {
+      "id": "app",
+      "label": "App server",
+      "icon": "server",
+      "x": 0.64,
+      "y": 0.45,
+      "at": 290.18,
+      "failAt": 306.04
+     },
+     {
+      "id": "db",
+      "label": "Database",
+      "icon": "db",
+      "x": 0.9,
+      "y": 0.45,
+      "w": 200,
+      "at": 290.48,
+      "downAt": 306.44
+     }
+    ],
+    "edges": [
+     {
+      "from": "u",
+      "to": "lb"
+     },
+     {
+      "from": "lb",
+      "to": "app"
+     },
+     {
+      "from": "app",
+      "to": "db"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "u",
+       "lb",
+       "app",
+       "db"
+      ],
+      "from": 290.78,
+      "to": 315.68,
+      "every": 0.6
+     }
+    ],
+    "notes": [
+     {
+      "text": "Entire application down",
+      "at": 306.64000000000004,
+      "x": 0.5,
+      "y": 0.85,
+      "color": "red",
+      "size": 34
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 306.04
+    },
+    {
+     "file": "shutter",
+     "at": 306.34
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b23",
+   "start": 315.68,
+   "end": 335.56,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "A typical production architecture",
+    "title": "1 · The load balancer",
+    "nodes": [
+     {
+      "id": "u",
+      "label": "Users",
+      "icon": "users",
+      "x": 0.1,
+      "y": 0.45,
+      "w": 190,
+      "at": 315.98
+     },
+     {
+      "id": "lb",
+      "label": "Load balancer",
+      "sub": "Cloudflare",
+      "icon": "lb",
+      "x": 0.48,
+      "y": 0.45,
+      "w": 260,
+      "at": 320.82,
+      "tags": [
+       {
+        "text": "reliable entry point",
+        "at": 329.28,
+        "color": "green"
+       },
+       {
+        "text": "edge networking",
+        "at": 333.32,
+        "color": "cyan",
+        "logo": "cloudflare"
+       }
+      ],
+      "logo": "cloudflare"
+     },
+     {
+      "id": "app",
+      "label": "Your application",
+      "icon": "server",
+      "x": 0.86,
+      "y": 0.45,
+      "at": 330.64
+     }
+    ],
+    "edges": [
+     {
+      "from": "u",
+      "to": "lb"
+     },
+     {
+      "from": "lb",
+      "to": "app"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "u",
+       "lb"
+      ],
+      "from": 323.88,
+      "to": 331.14,
+      "every": 0.5
+     },
+     {
+      "path": [
+       "u",
+       "lb",
+       "app"
+      ],
+      "from": 331.14,
+      "to": 335.56,
+      "every": 0.5
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 320.82
+    },
+    {
+     "file": "pop",
+     "at": 330.64
+    }
+   ],
+   "motion": "rise"
+  },
+  {
+   "id": "b24",
+   "start": 335.56,
+   "end": 353.0,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "A typical production architecture",
+    "title": "2 · Application servers",
+    "nodes": [
+     {
+      "id": "u",
+      "label": "Users",
+      "icon": "users",
+      "x": 0.1,
+      "y": 0.45,
+      "w": 190,
+      "at": 335.56
+     },
+     {
+      "id": "lb",
+      "label": "Load balancer",
+      "sub": "Cloudflare",
+      "icon": "lb",
+      "x": 0.42,
+      "y": 0.45,
+      "w": 250,
+      "at": 335.56,
+      "logo": "cloudflare"
+     },
+     {
+      "id": "v1",
+      "label": "VM 1",
+      "icon": "server",
+      "x": 0.82,
+      "y": 0.1,
+      "w": 200,
+      "at": 341.1,
+      "outAt": 346.18
+     },
+     {
+      "id": "v2",
+      "label": "VM 2",
+      "icon": "server",
+      "x": 0.82,
+      "y": 0.45,
+      "w": 200,
+      "at": 341.3,
+      "litAt": 346.18,
+      "tags": [
+       {
+        "text": "powerful enough for all traffic",
+        "at": 346.78000000000003
+       }
+      ]
+     },
+     {
+      "id": "v3",
+      "label": "VM 3",
+      "icon": "server",
+      "x": 0.82,
+      "y": 0.8,
+      "w": 200,
+      "at": 341.5,
+      "outAt": 346.18
+     }
+    ],
+    "edges": [
+     {
+      "from": "u",
+      "to": "lb"
+     },
+     {
+      "from": "lb",
+      "to": "v1",
+      "outAt": 346.18
+     },
+     {
+      "from": "lb",
+      "to": "v2"
+     },
+     {
+      "from": "lb",
+      "to": "v3",
+      "outAt": 346.18
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "u",
+       "lb",
+       "v1"
+      ],
+      "from": 341.6,
+      "to": 344.78000000000003,
+      "every": 0.9
+     },
+     {
+      "path": [
+       "u",
+       "lb",
+       "v2"
+      ],
+      "from": 341.8,
+      "to": 353.0,
+      "every": 0.6
+     },
+     {
+      "path": [
+       "u",
+       "lb",
+       "v3"
+      ],
+      "from": 342.0,
+      "to": 344.78000000000003,
+      "every": 0.9
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 341.1
+    },
+    {
+     "file": "blip",
+     "at": 346.18
+    }
+   ],
+   "motion": "push-in"
+  },
+  {
+   "id": "b25",
+   "start": 353.0,
+   "end": 358.36,
+   "kind": "title",
+   "layout": "split",
+   "motion": "split-words",
+   "title": "Only one server?",
+   "body": "Absolutely not.",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 357.12,
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "id": "b26",
+   "start": 358.36,
+   "end": 388.92,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Redundancy",
+    "title": "Run 2–3 servers with health checks",
+    "nodes": [
+     {
+      "id": "u",
+      "label": "Users",
+      "icon": "users",
+      "x": 0.08,
+      "y": 0.45,
+      "w": 180,
+      "at": 358.36
+     },
+     {
+      "id": "lb",
+      "label": "Load balancer",
+      "icon": "lb",
+      "x": 0.38,
+      "y": 0.45,
+      "w": 240,
+      "at": 358.36
+     },
+     {
+      "id": "v1",
+      "label": "Server 1",
+      "icon": "server",
+      "x": 0.8,
+      "y": 0.45,
+      "w": 210,
+      "at": 358.36,
+      "failAt": 361.76,
+      "healAt": 365.26,
+      "moveTo": {
+       "x": 0.8,
+       "y": 0.1,
+       "at": 365.26,
+       "dur": 0.8
+      },
+      "pulse": true
+     },
+     {
+      "id": "v2",
+      "label": "Server 2",
+      "icon": "server",
+      "x": 0.8,
+      "y": 0.45,
+      "w": 210,
+      "at": 365.56,
+      "failAt": 377.04,
+      "pulse": true
+     },
+     {
+      "id": "v3",
+      "label": "Server 3",
+      "icon": "server",
+      "x": 0.8,
+      "y": 0.8,
+      "w": 210,
+      "at": 365.86,
+      "pulse": true
+     }
+    ],
+    "edges": [
+     {
+      "from": "u",
+      "to": "lb"
+     },
+     {
+      "from": "lb",
+      "to": "v1"
+     },
+     {
+      "from": "lb",
+      "to": "v2",
+      "at": 365.56
+     },
+     {
+      "from": "lb",
+      "to": "v3",
+      "at": 365.86
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "u",
+       "lb",
+       "v1"
+      ],
+      "from": 358.66,
+      "to": 388.92,
+      "every": 0.7
+     },
+     {
+      "path": [
+       "u",
+       "lb",
+       "v2"
+      ],
+      "from": 366.06,
+      "to": 377.04,
+      "every": 0.7
+     },
+     {
+      "path": [
+       "u",
+       "lb",
+       "v3"
+      ],
+      "from": 366.26,
+      "to": 388.92,
+      "every": 0.7
+     }
+    ],
+    "notes": [
+     {
+      "text": "Entire application down",
+      "at": 362.06,
+      "outAt": 365.26,
+      "x": 0.4,
+      "y": 0.9,
+      "color": "red",
+      "size": 32
+     },
+     {
+      "text": "health checks reroute traffic",
+      "at": 378.24,
+      "x": 0.4,
+      "y": 0.9,
+      "color": "green",
+      "size": 30,
+      "outAt": 383.16
+     },
+     {
+      "text": "Users don’t even notice",
+      "at": 383.56,
+      "x": 0.4,
+      "y": 0.9,
+      "color": "green",
+      "size": 32
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 361.76
+    },
+    {
+     "file": "blip",
+     "at": 365.26
+    },
+    {
+     "file": "shutter",
+     "at": 377.04
+    },
+    {
+     "file": "blip",
+     "at": 383.56
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b27",
+   "start": 388.92,
+   "end": 405.38,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "A typical production architecture",
+    "title": "3 · Database connection pooler",
+    "nodes": [
+     {
+      "id": "v1",
+      "label": "Server 1",
+      "icon": "server",
+      "x": 0.12,
+      "y": 0.12,
+      "w": 200,
+      "at": 388.92
+     },
+     {
+      "id": "v2",
+      "label": "Server 2",
+      "icon": "server",
+      "x": 0.12,
+      "y": 0.48,
+      "w": 200,
+      "at": 389.02000000000004
+     },
+     {
+      "id": "v3",
+      "label": "Server 3",
+      "icon": "server",
+      "x": 0.12,
+      "y": 0.84,
+      "w": 200,
+      "at": 389.12
+     },
+     {
+      "id": "pgb",
+      "label": "PgBouncer",
+      "sub": "one instance",
+      "icon": "queue",
+      "x": 0.5,
+      "y": 0.48,
+      "at": 398.28,
+      "tags": [
+       {
+        "text": "often overlooked",
+        "at": 399.08
+       }
+      ],
+      "logo": "postgres"
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "icon": "db",
+      "x": 0.86,
+      "y": 0.48,
+      "w": 210,
+      "at": 400.48,
+      "logo": "postgres"
+     }
+    ],
+    "edges": [
+     {
+      "from": "v1",
+      "to": "pgb"
+     },
+     {
+      "from": "v2",
+      "to": "pgb"
+     },
+     {
+      "from": "v3",
+      "to": "pgb"
+     },
+     {
+      "from": "pgb",
+      "to": "pg"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "v1",
+       "pgb",
+       "pg"
+      ],
+      "from": 398.88,
+      "to": 405.38,
+      "every": 0.9
+     },
+     {
+      "path": [
+       "v2",
+       "pgb",
+       "pg"
+      ],
+      "from": 399.08,
+      "to": 405.38,
+      "every": 0.9
+     },
+     {
+      "path": [
+       "v3",
+       "pgb",
+       "pg"
+      ],
+      "from": 399.28,
+      "to": 405.38,
+      "every": 0.9
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 398.28
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b28",
+   "start": 405.38,
+   "end": 436.34,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "What if PgBouncer crashes?",
+    "title": "The hidden single point of failure",
+    "nodes": [
+     {
+      "id": "v1",
+      "label": "Server 1",
+      "icon": "server",
+      "x": 0.12,
+      "y": 0.12,
+      "w": 200,
+      "at": 405.38,
+      "tags": [
+       {
+        "text": "running",
+        "at": 426.66,
+        "color": "green"
+       }
+      ]
+     },
+     {
+      "id": "v2",
+      "label": "Server 2",
+      "icon": "server",
+      "x": 0.12,
+      "y": 0.48,
+      "w": 200,
+      "at": 405.38,
+      "tags": [
+       {
+        "text": "running",
+        "at": 426.66,
+        "color": "green"
+       }
+      ]
+     },
+     {
+      "id": "v3",
+      "label": "Server 3",
+      "icon": "server",
+      "x": 0.12,
+      "y": 0.84,
+      "w": 200,
+      "at": 405.38,
+      "tags": [
+       {
+        "text": "running",
+        "at": 426.66,
+        "color": "green"
+       }
+      ]
+     },
+     {
+      "id": "pgb",
+      "label": "PgBouncer",
+      "icon": "queue",
+      "x": 0.5,
+      "y": 0.3,
+      "at": 405.38,
+      "failAt": 413.3,
+      "moveTo": {
+       "x": 0.5,
+       "y": 0.3,
+       "at": 405.38
+      },
+      "logo": "postgres"
+     },
+     {
+      "id": "pgb2",
+      "label": "PgBouncer 2",
+      "icon": "queue",
+      "x": 0.5,
+      "y": 0.72,
+      "at": 432.26,
+      "litAt": 432.86,
+      "logo": "postgres"
+     },
+     {
+      "id": "pg",
+      "label": "PostgreSQL",
+      "icon": "db",
+      "x": 0.86,
+      "y": 0.48,
+      "w": 210,
+      "at": 405.38,
+      "logo": "postgres"
+     }
+    ],
+    "edges": [
+     {
+      "from": "v1",
+      "to": "pgb"
+     },
+     {
+      "from": "v2",
+      "to": "pgb"
+     },
+     {
+      "from": "v3",
+      "to": "pgb"
+     },
+     {
+      "from": "pgb",
+      "to": "pg"
+     },
+     {
+      "from": "v1",
+      "to": "pgb2",
+      "at": 432.56
+     },
+     {
+      "from": "v2",
+      "to": "pgb2",
+      "at": 432.56
+     },
+     {
+      "from": "v3",
+      "to": "pgb2",
+      "at": 432.56
+     },
+     {
+      "from": "pgb2",
+      "to": "pg",
+      "at": 432.56
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "v1",
+       "pgb",
+       "pg"
+      ],
+      "from": 405.68,
+      "to": 415.3,
+      "every": 0.8
+     },
+     {
+      "path": [
+       "v2",
+       "pgb",
+       "pg"
+      ],
+      "from": 405.88,
+      "to": 415.3,
+      "every": 0.8
+     },
+     {
+      "path": [
+       "v3",
+       "pgb",
+       "pg"
+      ],
+      "from": 406.08,
+      "to": 415.3,
+      "every": 0.8
+     },
+     {
+      "path": [
+       "v1",
+       "pgb2",
+       "pg"
+      ],
+      "from": 433.26,
+      "to": 436.34,
+      "every": 0.8,
+      "color": "green"
+     },
+     {
+      "path": [
+       "v2",
+       "pgb2",
+       "pg"
+      ],
+      "from": 433.46,
+      "to": 436.34,
+      "every": 0.8,
+      "color": "green"
+     },
+     {
+      "path": [
+       "v3",
+       "pgb2",
+       "pg"
+      ],
+      "from": 433.65999999999997,
+      "to": 436.34,
+      "every": 0.8,
+      "color": "green"
+     }
+    ],
+    "notes": [
+     {
+      "text": "All database connections lost",
+      "at": 416.78,
+      "outAt": 432.26,
+      "x": 0.5,
+      "y": 0.97,
+      "color": "red",
+      "size": 30
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 413.3
+    },
+    {
+     "file": "shutter",
+     "at": 413.6
+    },
+    {
+     "file": "blip",
+     "at": 432.86
+    }
+   ],
+   "motion": "parallax"
+  },
+  {
+   "id": "b29",
+   "start": 436.34,
+   "end": 471.8,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "A typical production architecture",
+    "title": "4 · The database",
+    "nodes": [
+     {
+      "id": "app",
+      "label": "Application",
+      "icon": "server",
+      "x": 0.12,
+      "y": 0.48,
+      "w": 220,
+      "at": 436.34
+     },
+     {
+      "id": "p",
+      "label": "Primary",
+      "sub": "managed DB",
+      "icon": "db",
+      "x": 0.6,
+      "y": 0.16,
+      "at": 436.64,
+      "failAt": 461.86,
+      "tags": [
+       {
+        "text": "High Availability on",
+        "at": 447.58,
+        "color": "green"
+       }
+      ],
+      "logo": "postgres"
+     },
+     {
+      "id": "s",
+      "label": "Standby",
+      "icon": "db",
+      "x": 0.6,
+      "y": 0.8,
+      "at": 458.96,
+      "litAt": 462.86,
+      "tags": [
+       {
+        "text": "takes over",
+        "at": 463.06
+       }
+      ],
+      "logo": "postgres"
+     }
+    ],
+    "edges": [
+     {
+      "from": "app",
+      "to": "p"
+     },
+     {
+      "from": "p",
+      "to": "s",
+      "dashed": true,
+      "label": "replication",
+      "at": 459.26
+     },
+     {
+      "from": "app",
+      "to": "s",
+      "at": 462.86,
+      "color": "amber"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "app",
+       "p"
+      ],
+      "from": 436.94,
+      "to": 462.36,
+      "every": 0.6
+     },
+     {
+      "path": [
+       "app",
+       "s"
+      ],
+      "from": 463.16,
+      "to": 471.8,
+      "every": 0.6,
+      "color": "amber"
+     }
+    ],
+    "notes": [
+     {
+      "text": "automatic failover: seconds to minutes",
+      "at": 469.9,
+      "x": 0.5,
+      "y": 1.0,
+      "color": "amber",
+      "size": 28
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 458.96
+    },
+    {
+     "file": "shutter",
+     "at": 461.86
+    },
+    {
+     "file": "blip",
+     "at": 462.86
+    }
+   ],
+   "motion": "build"
+  },
+  {
+   "id": "b30",
+   "start": 471.8,
+   "end": 492.62,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "KNOW WHICH PART CAN TAKE YOU DOWN"
+   },
+   "transition": "fade",
+   "motion": "draw"
+  },
+  {
+   "id": "b31",
+   "start": 492.62,
+   "end": 497.06,
+   "kind": "title",
+   "layout": "split",
+   "motion": "blur-in",
+   "kicker": "The goal isn’t",
+   "title": "Nothing can ever fail.",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 492.82
+    }
+   ]
+  },
+  {
+   "id": "b32",
+   "start": 497.06,
+   "end": 503.9,
+   "kind": "title",
+   "layout": "anim",
+   "motion": "mask-up",
+   "kicker": "The goal is",
+   "title": "One failure shouldn’t bring everything down.",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 500.48,
+     "volume": 0.7
+    }
+   ]
+  },
+  {
+   "id": "b33",
+   "start": 503.9,
+   "end": 508.06,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 3,
+   "title": "Upgrade Your Architecture as You Grow",
+   "scene": "Paper",
+   "props": {
+    "heading": "4 Principles of System Design",
+    "principles": [
+     "Keep your architecture simple",
+     "Find & fix single points of failure",
+     "Upgrade your architecture as you grow",
+     "Don’t over-depend on managed services"
+    ],
+    "index": 3,
+    "writeAt": 504.96
+   },
+   "transition": "wipe",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 503.95
+    },
+    {
+     "file": "paper",
+     "at": 504.96,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b34",
+   "start": 508.06,
+   "end": 523.36,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Mismatch",
+   "props": {
+    "towerAt": 512.84,
+    "usersAt": 521.62,
+    "noteAt": 522.62
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "riser",
+     "at": 512.84
+    },
+    {
+     "file": "shutter",
+     "at": 522.62,
+     "volume": 0.7
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b35",
+   "start": 523.36,
+   "end": 547.54,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Ladder",
+   "props": {
+    "step": 1,
+    "title": "Keep everything simple",
+    "items": [
+     {
+      "text": "One app server + one database",
+      "icon": "server",
+      "at": 533.48
+     },
+     {
+      "text": "Build features",
+      "icon": "code",
+      "at": 538.94
+     },
+     {
+      "text": "Improve the product",
+      "icon": "gear",
+      "at": 540.48
+     },
+     {
+      "text": "Get your first users",
+      "icon": "users",
+      "at": 542.0
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 523.56
+    },
+    {
+     "file": "pop",
+     "at": 533.48,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 538.94,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 540.48,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 542.0,
+     "volume": 0.7
+    }
+   ],
+   "motion": "rise"
+  },
+  {
+   "id": "b36",
+   "start": 547.54,
+   "end": 562.5,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Ladder",
+   "props": {
+    "step": 2,
+    "title": "Put Cloudflare in front",
+    "items": [
+     {
+      "text": "SSL",
+      "icon": "lock",
+      "at": 555.54
+     },
+     {
+      "text": "DDoS protection",
+      "icon": "shield",
+      "at": 556.76
+     },
+     {
+      "text": "Caching",
+      "icon": "bolt",
+      "at": 558.24
+     },
+     {
+      "text": "Rate limiting",
+      "icon": "clock",
+      "at": 559.24
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 547.74
+    },
+    {
+     "file": "pop",
+     "at": 555.54,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 556.76,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 558.24,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 559.24,
+     "volume": 0.7
+    }
+   ],
+   "motion": "push-in"
+  },
+  {
+   "id": "b37",
+   "start": 562.5,
+   "end": 583.6,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Ladder",
+   "props": {
+    "step": 3,
+    "title": "Availability matters",
+    "items": [
+     {
+      "text": "Load balancer",
+      "icon": "lb",
+      "at": 571.8
+     },
+     {
+      "text": "Multiple app servers",
+      "icon": "server",
+      "at": 569.46
+     },
+     {
+      "text": "Survive machine failures",
+      "icon": "shield",
+      "at": 581.52
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 562.7
+    },
+    {
+     "file": "pop",
+     "at": 571.8,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 569.46,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 581.52,
+     "volume": 0.7
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b38",
+   "start": 583.6,
+   "end": 604.04,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Ladder",
+   "props": {
+    "step": 4,
+    "title": "Advanced infrastructure",
+    "items": [
+     {
+      "text": "Dedicated caching layers",
+      "icon": "bolt",
+      "at": 591.92
+     },
+     {
+      "text": "Database read replicas",
+      "icon": "db",
+      "at": 594.36
+     },
+     {
+      "text": "Better connection pooling",
+      "icon": "queue",
+      "at": 595.9
+     },
+     {
+      "text": "Horizontal autoscaling",
+      "icon": "chart",
+      "at": 598.0
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 583.8
+    },
+    {
+     "file": "pop",
+     "at": 591.92,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 594.36,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 595.9,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 598.0,
+     "volume": 0.7
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b39",
+   "start": 604.04,
+   "end": 629.98,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Ladder",
+   "props": {
+    "step": 5,
+    "title": "Small wins = big savings",
+    "items": [
+     {
+      "text": "Optimize the database",
+      "icon": "db",
+      "at": 619.18
+     },
+     {
+      "text": "Fewer network calls",
+      "icon": "globe",
+      "at": 621.62
+     },
+     {
+      "text": "Go / Rust for hot paths",
+      "icon": "code",
+      "at": 628.72,
+      "logo": "go"
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 604.24
+    },
+    {
+     "file": "pop",
+     "at": 619.18,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 621.62,
+     "volume": 0.7
+    },
+    {
+     "file": "pop",
+     "at": 628.72,
+     "volume": 0.7
+    }
+   ],
+   "motion": "parallax"
+  },
+  {
+   "id": "b40",
+   "start": 629.98,
+   "end": 654.32,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "THESE NUMBERS ARE JUST EXAMPLES"
+   },
+   "transition": "fade",
+   "motion": "build"
+  },
+  {
+   "id": "b41",
+   "start": 654.32,
+   "end": 681.9,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Gauges",
+   "props": {
+    "kicker": "Don’t guess. Measure.",
+    "title": "Keep an eye on your metrics",
+    "items": [
+     {
+      "label": "Peak requests / s",
+      "at": 664.04,
+      "to": 0.4,
+      "redAt": 674.92
+     },
+     {
+      "label": "Database CPU",
+      "at": 665.72,
+      "to": 0.35,
+      "redAt": 675.0699999999999
+     },
+     {
+      "label": "Memory",
+      "at": 668.06,
+      "to": 0.45,
+      "redAt": 675.2199999999999
+     },
+     {
+      "label": "p99 latency",
+      "at": 669.6,
+      "to": 0.3,
+      "redAt": 675.37
+     },
+     {
+      "label": "Slowest queries",
+      "at": 671.86,
+      "to": 0.38,
+      "redAt": 675.52
+     }
+    ],
+    "footer": {
+     "text": "Struggling? Now it’s time to change.",
+     "at": 678.92
+    }
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "riser",
+     "at": 674.72
+    },
+    {
+     "file": "blip",
+     "at": 678.92
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b42",
+   "start": 681.9,
+   "end": 688.0,
+   "kind": "title",
+   "layout": "split",
+   "motion": "mask-up",
+   "title": "Build for today. Stay ready for growth.",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 682.0
+    }
+   ]
+  },
+  {
+   "id": "b43",
+   "start": 688.0,
+   "end": 696.68,
+   "kind": "chapter",
+   "layout": "anim",
+   "chapter": 4,
+   "title": "Don’t Depend Too Much on Managed Services",
+   "scene": "Paper",
+   "props": {
+    "heading": "4 Principles of System Design",
+    "principles": [
+     "Keep your architecture simple",
+     "Find & fix single points of failure",
+     "Upgrade your architecture as you grow",
+     "Don’t over-depend on managed services"
+    ],
+    "index": 4,
+    "writeAt": 692.36
+   },
+   "transition": "zoom-through",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 688.05
+    },
+    {
+     "file": "paper",
+     "at": 692.36,
+     "volume": 0.55
+    }
+   ],
+   "motion": "draw"
+  },
+  {
+   "id": "b44",
+   "start": 696.68,
+   "end": 723.3,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Wall",
+   "props": {
+    "providers": [
+     {
+      "text": "AWS",
+      "at": 700.74,
+      "logo": "aws"
+     },
+     {
+      "text": "Google Cloud",
+      "at": 701.82,
+      "logo": "gcp"
+     },
+     {
+      "text": "Azure",
+      "at": 702.88,
+      "logo": "azure"
+     }
+    ],
+    "collapseAt": 712.86,
+    "blocks": [
+     {
+      "text": "Compute",
+      "icon": "server",
+      "at": 714.04
+     },
+     {
+      "text": "Storage",
+      "icon": "db",
+      "at": 714.44
+     },
+     {
+      "text": "Networking",
+      "icon": "globe",
+      "at": 715.74
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "whoosh",
+     "at": 712.86
+    },
+    {
+     "file": "pop",
+     "at": 714.04
+    },
+    {
+     "file": "pop",
+     "at": 714.44
+    },
+    {
+     "file": "pop",
+     "at": 715.74
+    }
+   ],
+   "motion": "rise"
+  },
+  {
+   "id": "b45",
+   "start": 723.3,
+   "end": 738.92,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "So why so many services?",
+    "title": "They make life easier",
+    "groups": [
+     {
+      "items": [
+       {
+        "text": "Faster development",
+        "icon": "bolt",
+        "at": 731.36,
+        "checkAt": 732.0600000000001
+       },
+       {
+        "text": "Less infrastructure work",
+        "icon": "gear",
+        "at": 732.68,
+        "checkAt": 733.38
+       },
+       {
+        "text": "But there’s another side…",
+        "icon": "question",
+        "at": 736.18,
+        "color": "red"
+       }
+      ]
+     }
+    ]
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 732.06
+    },
+    {
+     "file": "blip",
+     "at": 733.38
+    }
+   ],
+   "motion": "push-in"
+  },
+  {
+   "id": "b46",
+   "start": 738.92,
+   "end": 779.5,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "The other side",
+    "title": "Vendor lock-in",
+    "top": 160,
+    "groups": [
+     {
+      "label": "Current provider",
+      "x": 0.0,
+      "y": 0.02,
+      "w": 0.42,
+      "h": 0.96,
+      "at": 739.12
+     },
+     {
+      "label": "Another provider",
+      "x": 0.58,
+      "y": 0.02,
+      "w": 0.42,
+      "h": 0.96,
+      "at": 758.56,
+      "color": "green"
+     }
+    ],
+    "nodes": [
+     {
+      "id": "vm",
+      "label": "VMs / containers",
+      "icon": "server",
+      "x": 0.21,
+      "y": 0.25,
+      "w": 270,
+      "at": 753.12,
+      "moveTo": {
+       "x": 0.79,
+       "y": 0.25,
+       "at": 760.9,
+       "dur": 1.4
+      },
+      "tags": [
+       {
+        "text": "portable",
+        "at": 762.3,
+        "color": "green"
+       }
+      ],
+      "logo": "docker"
+     },
+     {
+      "id": "sl",
+      "label": "Serverless + triggers",
+      "sub": "cloud-specific",
+      "icon": "lock",
+      "x": 0.21,
+      "y": 0.68,
+      "w": 290,
+      "at": 766.58,
+      "tags": [
+       {
+        "text": "locked in",
+        "at": 777.78,
+        "color": "red"
+       }
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "text": "easy move →",
+      "at": 761.3,
+      "x": 0.5,
+      "y": 0.12,
+      "color": "green",
+      "size": 26
+     },
+     {
+      "text": "big migration project",
+      "at": 777.98,
+      "x": 0.79,
+      "y": 0.68,
+      "color": "red",
+      "size": 28
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 748.52
+    },
+    {
+     "file": "whoosh",
+     "at": 760.9
+    },
+    {
+     "file": "lock",
+     "at": 777.78
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b47",
+   "start": 779.5,
+   "end": 799.72,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Migrate",
+   "props": {
+    "creditsAt": 783.78,
+    "moveAt": 788.7,
+    "weeksAt": 797.22,
+    "monthsAt": 798.5
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 783.78
+    },
+    {
+     "file": "lock",
+     "at": 791.88
+    },
+    {
+     "file": "riser",
+     "at": 797.22
+    }
+   ],
+   "motion": "pan-right"
+  },
+  {
+   "id": "b48",
+   "start": 799.72,
+   "end": 806.48,
+   "kind": "title",
+   "layout": "split",
+   "motion": "blur-in",
+   "kicker": "My rule",
+   "title": "Keep the core portable.",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 799.82
+    }
+   ]
+  },
+  {
+   "id": "b49",
+   "start": 806.48,
+   "end": 817.86,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Talk",
+   "props": {
+    "tag": "WHAT I’D PAY SOMEONE TO MANAGE"
+   },
+   "transition": "fade",
+   "motion": "parallax"
+  },
+  {
+   "id": "b50",
+   "start": 817.86,
+   "end": 845.75,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "Worth paying for · 1",
+    "title": "Managed databases",
+    "groups": [
+     {
+      "title": "Databases",
+      "color": "amber",
+      "items": [
+       {
+        "text": "PostgreSQL",
+        "icon": "db",
+        "at": 818.26,
+        "logo": "postgres"
+       },
+       {
+        "text": "Redis",
+        "icon": "bolt",
+        "at": 820.44,
+        "logo": "redis"
+       },
+       {
+        "text": "Vector databases",
+        "icon": "db",
+        "at": 822.12,
+        "logo": "postgres"
+       }
+      ]
+     },
+     {
+      "title": "What you’d run yourself",
+      "color": "red",
+      "items": [
+       {
+        "text": "Backups",
+        "at": 830.66
+       },
+       {
+        "text": "Replication",
+        "at": 831.76
+       },
+       {
+        "text": "Monitoring",
+        "at": 833.06
+       },
+       {
+        "text": "Recovery",
+        "at": 834.08
+       },
+       {
+        "text": "Hardware failures",
+        "at": 834.66
+       }
+      ]
+     }
+    ],
+    "footer": {
+     "text": "A managed DB saves you time and trouble.",
+     "at": 842.32
+    },
+    "size": 0.9
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 830.66,
+     "volume": 0.6
+    },
+    {
+     "file": "pop",
+     "at": 831.76,
+     "volume": 0.6
+    },
+    {
+     "file": "pop",
+     "at": 833.06,
+     "volume": 0.6
+    },
+    {
+     "file": "pop",
+     "at": 834.08,
+     "volume": 0.6
+    },
+    {
+     "file": "pop",
+     "at": 834.66,
+     "volume": 0.6
+    }
+   ],
+   "motion": "build"
+  },
+  {
+   "id": "b51",
+   "start": 845.75,
+   "end": 876.16,
+   "kind": "custom",
+   "layout": "anim",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Worth paying for · 2",
+    "title": "Cron jobs and schedulers",
+    "top": 160,
+    "groups": [
+     {
+      "label": "Main application cluster",
+      "x": 0.0,
+      "y": 0.04,
+      "w": 0.6,
+      "h": 0.92,
+      "at": 845.955,
+      "failAt": 859.58
+     }
+    ],
+    "nodes": [
+     {
+      "id": "a1",
+      "label": "App",
+      "icon": "server",
+      "x": 0.14,
+      "y": 0.28,
+      "w": 180,
+      "at": 846.155,
+      "failAt": 859.58
+     },
+     {
+      "id": "a2",
+      "label": "App",
+      "icon": "server",
+      "x": 0.14,
+      "y": 0.74,
+      "w": 180,
+      "at": 846.255,
+      "failAt": 859.58
+     },
+     {
+      "id": "hc",
+      "label": "Health-check script",
+      "icon": "clock",
+      "x": 0.42,
+      "y": 0.5,
+      "w": 280,
+      "at": 862.12,
+      "downAt": 867.48,
+      "pulse": true
+     },
+     {
+      "id": "ext",
+      "label": "Independent scheduler",
+      "sub": "outside the cluster",
+      "icon": "clock",
+      "x": 0.82,
+      "y": 0.5,
+      "w": 290,
+      "at": 872.02,
+      "litAt": 872.52,
+      "pulse": true,
+      "tags": [
+       {
+        "text": "still watching",
+        "at": 873.02,
+        "color": "green"
+       }
+      ]
+     }
+    ],
+    "edges": [
+     {
+      "from": "hc",
+      "to": "a1",
+      "dashed": true
+     },
+     {
+      "from": "hc",
+      "to": "a2",
+      "dashed": true
+     },
+     {
+      "from": "ext",
+      "to": "a1",
+      "at": 872.42,
+      "dashed": true,
+      "color": "amber"
+     },
+     {
+      "from": "ext",
+      "to": "a2",
+      "at": 872.42,
+      "dashed": true,
+      "color": "amber"
+     }
+    ],
+    "notes": [
+     {
+      "text": "the monitor dies with the cluster",
+      "at": 867.78,
+      "outAt": 872.02,
+      "x": 0.8,
+      "y": 0.5,
+      "color": "red",
+      "size": 28
+     }
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "shutter",
+     "at": 859.58
+    },
+    {
+     "file": "shutter",
+     "at": 867.48
+    },
+    {
+     "file": "blip",
+     "at": 872.52
+    }
+   ],
+   "motion": "drift"
+  },
+  {
+   "id": "b52",
+   "start": 876.16,
+   "end": 893.02,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Flow",
+   "props": {
+    "kicker": "Worth paying for · 3",
+    "title": "Edge networking",
+    "nodes": [
+     {
+      "id": "bad",
+      "label": "Malicious traffic",
+      "icon": "bolt",
+      "color": "red",
+      "x": 0.12,
+      "y": 0.18,
+      "w": 300,
+      "at": 884.9
+     },
+     {
+      "id": "u",
+      "label": "Real users",
+      "icon": "users",
+      "x": 0.1,
+      "y": 0.78,
+      "w": 210,
+      "at": 876.56
+     },
+     {
+      "id": "edge",
+      "label": "Global edge network",
+      "icon": "globe",
+      "x": 0.5,
+      "y": 0.48,
+      "w": 290,
+      "at": 876.36,
+      "tags": [
+       {
+        "text": "load balancers",
+        "at": 877.6,
+        "color": "cyan"
+       },
+       {
+        "text": "DDoS protection",
+        "at": 879.0,
+        "color": "cyan"
+       },
+       {
+        "text": "WAF",
+        "at": 881.06,
+        "color": "cyan"
+       }
+      ],
+      "logo": "cloudflare"
+     },
+     {
+      "id": "srv",
+      "label": "Your servers",
+      "icon": "server",
+      "x": 0.88,
+      "y": 0.48,
+      "w": 220,
+      "at": 876.76
+     }
+    ],
+    "edges": [
+     {
+      "from": "bad",
+      "to": "edge",
+      "color": "red",
+      "dashed": true
+     },
+     {
+      "from": "u",
+      "to": "edge"
+     },
+     {
+      "from": "edge",
+      "to": "srv"
+     }
+    ],
+    "packets": [
+     {
+      "path": [
+       "bad",
+       "edge"
+      ],
+      "from": 885.1999999999999,
+      "to": 893.02,
+      "every": 0.3,
+      "hop": 0.8,
+      "color": "red"
+     },
+     {
+      "path": [
+       "u",
+       "edge",
+       "srv"
+      ],
+      "from": 876.9599999999999,
+      "to": 893.02,
+      "every": 0.7,
+      "color": "green"
+     }
+    ],
+    "notes": [
+     {
+      "text": "stopped before it reaches you",
+      "at": 887.1999999999999,
+      "x": 0.5,
+      "y": 0.0,
+      "color": "green",
+      "size": 26
+     }
+    ]
+   },
+   "transition": "slide-up",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 877.6,
+     "volume": 0.6
+    },
+    {
+     "file": "pop",
+     "at": 879.0,
+     "volume": 0.6
+    },
+    {
+     "file": "pop",
+     "at": 881.06,
+     "volume": 0.6
+    },
+    {
+     "file": "shutter",
+     "at": 887.2
+    }
+   ],
+   "motion": "rise"
+  },
+  {
+   "id": "b53",
+   "start": 893.02,
+   "end": 925.18,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Tiles",
+   "props": {
+    "kicker": "The rule",
+    "title": "Managed where it adds value. Portable at the core.",
+    "groups": [
+     {
+      "title": "Pay someone to manage",
+      "color": "amber",
+      "items": [
+       {
+        "text": "Databases",
+        "icon": "db",
+        "at": 893.42,
+        "logo": "postgres"
+       },
+       {
+        "text": "Cron & schedulers",
+        "icon": "clock",
+        "at": 893.72
+       },
+       {
+        "text": "Edge networking",
+        "icon": "globe",
+        "at": 894.02,
+        "logo": "cloudflare"
+       }
+      ]
+     },
+     {
+      "title": "Keep in your control",
+      "color": "cyan",
+      "items": [
+       {
+        "text": "VMs & containers",
+        "icon": "server",
+        "at": 902.58,
+        "logo": "docker"
+       },
+       {
+        "text": "More control & flexibility",
+        "icon": "gear",
+        "at": 905.92
+       },
+       {
+        "text": "Freedom to switch providers",
+        "icon": "cloud",
+        "at": 909.44
+       }
+      ]
+     }
+    ],
+    "footer": {
+     "text": "Don’t tie everything to one provider.",
+     "at": 915.34
+    },
+    "size": 0.9
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 902.58,
+     "volume": 0.6
+    },
+    {
+     "file": "pop",
+     "at": 905.92,
+     "volume": 0.6
+    },
+    {
+     "file": "pop",
+     "at": 909.44,
+     "volume": 0.6
+    },
+    {
+     "file": "blip",
+     "at": 915.34
+    }
+   ],
+   "motion": "push-in"
+  },
+  {
+   "id": "b54",
+   "start": 925.18,
+   "end": 969.86,
+   "kind": "custom",
+   "layout": "explain",
+   "scene": "Paper",
+   "props": {
+    "heading": "4 Principles of System Design",
+    "principles": [
+     "Keep your architecture simple",
+     "Find & fix single points of failure",
+     "Upgrade your architecture as you grow",
+     "Don’t over-depend on managed services"
+    ],
+    "index": 0,
+    "checks": [
+     931.54,
+     938.48,
+     949.5,
+     960.18
+    ]
+   },
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "paper",
+     "at": 925.23
+    },
+    {
+     "file": "blip",
+     "at": 931.54
+    },
+    {
+     "file": "blip",
+     "at": 938.48
+    },
+    {
+     "file": "blip",
+     "at": 949.5
+    },
+    {
+     "file": "blip",
+     "at": 960.18
+    }
+   ],
+   "motion": "pan-left"
+  },
+  {
+   "id": "b55",
+   "start": 969.86,
+   "end": 977.47,
+   "kind": "title",
+   "layout": "split",
+   "motion": "split-words",
+   "kicker": "Remember",
+   "title": "Good design isn’t the most technologies.",
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "swell",
+     "at": 969.96
+    }
+   ]
+  },
+  {
+   "id": "b56",
+   "start": 977.47,
+   "end": 983.46,
+   "kind": "title",
+   "layout": "anim",
+   "motion": "blur-in",
+   "kicker": "It’s about",
+   "title": "The right decisions for the problems you actually have.",
+   "transition": "iris",
+   "sfx": [
+    {
+     "file": "blip",
+     "at": 977.77
+    }
+   ]
+  },
+  {
+   "id": "b57",
+   "start": 983.46,
+   "end": 1000.31,
+   "kind": "custom",
+   "layout": "talk",
+   "scene": "Subscribe",
+   "props": {
+    "subAt": 985.52,
+    "askAt": 987.9,
+    "byeAt": 996.08,
+    "question": "What’s one infrastructure decision you’d make differently after this video?"
+   },
+   "transition": "fade",
+   "sfx": [
+    {
+     "file": "pop",
+     "at": 985.52
+    },
+    {
+     "file": "blip",
+     "at": 986.92
+    },
+    {
+     "file": "pop",
+     "at": 987.9
+    }
+   ],
+   "motion": "pan-right"
+  }
+ ]
+}

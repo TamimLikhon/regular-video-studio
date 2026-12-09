@@ -1,0 +1,268 @@
+[    0.00] Instagram is one of the largest social media platforms in the world today, serving billions of users.
+[    7.54] But here's something interesting.
+[   10.24] Instagram didn't start with a massive infrastructure running across hundreds of servers.
+[   14.82] In its early days, the entire application was running on a single machine, with PostgreSQL as its primary database.
+[   23.82] And as the platform started growing, they faced one scaling problem after another.
+[   28.98] Their servers couldn't handle the traffic.
+[   32.50] Database connections became a problem.
+[   35.70] Read requests started putting too much pressure on the database.
+[   40.92] And eventually, even the biggest available database machine wasn't enough.
+[   45.84] But instead of immediately switching to a completely different database technology, Instagram kept finding ways to improve PostgreSQL.
+[   54.28] They went through several stages of scaling, and some of the solutions they came up with are still worth learning from today.
+[   65.14] Hey guys, I'm Adil, a software developer.
+[   68.44] I've worked with several companies across the world, and I've also been involved in building products that serve hundreds of thousands of users.
+[   78.56] So In this video, I want to walk you through Instagram's scaling journey and explain how they solved these problems step by step.
+[   86.14] Let's start from the beginning.
+[   89.30] So here comes the Stage 1:
+[   92.78] The First Server Couldn't Handle the Traffic When Instagram was first being developed, the engineering team kept things pretty simple.
+[  102.02] They had a Django application, a PostgreSQL as their database, and the entire setup was running on a single physical machine.
+[  110.10] And this wasn't even a particularly powerful machine.
+[  114.58] In one of his engineering presentations, Instagram co-founder Mike Krieger mentioned that the machine was less powerful than his MacBook Pro.
+[  124.66] But that was enough for an early-stage application.
+[  128.98] They didn't need a complicated architecture.
+[  132.74] They just needed something that worked.
+[  135.66] Then came October 2010.
+[  138.56] Instagram launched, and within the first 24 hours, around 25,000 people signed up.
+[  147.64] That's a massive number of users for a newly launched application.
+[  155.02] And suddenly, the infrastructure started struggling.
+[  158.44] The server was receiving far more traffic than the team had expected.
+[  163.38] Requests were failing, the application was returning errors, and the team had to start fixing production issues almost immediately.
+[  172.48] Interestingly, not every problem was related to the database.
+[  178.88] Some of the early issues were surprisingly simple, including Django generating unnecessary errors when the application couldn't find a favicon.
+[  189.04] They also had to deal with operating system limits, memory usage, and application server configuration.
+[  197.70] This is an important lesson.
+[  200.12] So When your application starts receiving more traffic, your first bottleneck isn't necessarily your database or your application code.
+[  210.42] Sometimes, it's something as simple as an operating system limit or a badly configured server.
+[  217.31] Eventually, Instagram moved its infrastructure to Amazon EC2.
+[  223.12] EC2 allowed them to run their application on cloud-based virtual machines and increase their server capacity as needed.
+[  232.76] This gave them much more flexibility than relying on a single physical machine.
+[  239.94] But moving to the cloud was only the beginning.
+[  242.80] As Instagram continued growing, the next problem started appearing.
+[  248.62] So here we come to our Stage 2:
+[  251.88] And that is Too Many Database Connections As the application grew, Instagram needed more application servers to handle incoming requests.
+[  261.96] And that introduced a new problem.
+[  264.70] Think about how a typical backend application communicates with PostgreSQL.
+[  270.36] Your application server receives a request, performs some database queries, and gets the result, and sends a response back to the user.
+[  281.28] Now imagine running multiple application servers.
+[  285.50] Each server creates database connections to perform its work.
+[  290.78] And as you increase the number of servers, the total number of database connections can grow very quickly.
+[  299.54] And Here's the problem with PostgreSQL.
+[  303.02] Unlike some database systems that use a different connection-handling model, PostgreSQL normally creates a separate server process for each client connection.
+[  314.86] That process and that process consumes memory and other system resources.
+[  320.74] So, imagine you have 10 application servers, and each one opens a large number of database connections.
+[  328.30] Suddenly, PostgreSQL has to manage hundreds or even thousands of connections.
+[  334.88] Most of those connections might not even be doing anything at a particular moment.
+[  340.72] They're simply sitting there waiting for the next query.
+[  346.20] And that's a huge waste of resources.
+[  349.02] So, what can you do?
+[  351.22] Instead of allowing every application server to maintain its own large number of direct database connections, you introduce something called a connection pooler.
+[  368.09] One popular solution is PgBouncer.
+[  371.50] Think of PgBouncer as a middle layer between your application servers and PostgreSQL.
+[  378.26] Your application servers connect to PgBouncer, and PgBouncer manages a smaller pool of actual PostgreSQL connections.
+[  388.36] When an application needs to execute a query, PgBouncer assigns it an available database connection.
+[  397.32] Once the query is finished, that connection can be reused by another request.
+[  403.84] So, instead of opening thousands of actual PostgreSQL connections, you can handle a much larger number of application requests using a controlled pool of database connections.
+[  418.66] This is called connection pooling.
+[  421.36] And it's particularly useful when you're running multiple application servers.
+[  426.92] The important thing here is that adding more application servers doesn't mean you should keep increasing your database connections without limits.
+[  437.54] Sometimes, you need to manage how those servers communicate with your database more efficiently.
+[  445.52] Now comes the Stage 3:
+[  448.14] And that is Too Many Reads Were Slowing Down the Database Now let's move to another problem.
+[  460.96] Think about how Instagram works.
+[  462.66] You open the application, refresh your feed, scroll through photos, open someone's profile, and check their posts.
+[  473.16] Most of these operations involve reading data.
+[  476.94] And this is where things get interesting.
+[  480.58] For a social media platform, reads can be much more frequent than writes.
+[  486.16] One user might upload a photo, but thousands of other users might view that same photo.
+[  492.98] So, even if your application isn't receiving that many new uploads, the number of database read operations can become enormous.
+[  503.86] Initially, all these operations go to the same primary PostgreSQL database.
+[  510.34] And as traffic grows, that database has to handle both reads and writes.
+[  516.78] Eventually, read operations start consuming a large portion of its resources.
+[  524.28] Now, here's one way to solve this problem.
+[  528.50] Instead of sending every read request to the primary database, you can introduce read replicas.
+[  535.54] A read replica is basically another database server that maintains a copy of the primary database.
+[  542.28] The primary database handles writes, and those changes are continuously replicated to the other database servers.
+[  554.52] Your application can then send a read queries to these replicas instead of sending everything to the primary.
+[  562.50] For example, when a user uploads a photo, the write goes to the primary database.
+[  569.12] But when another user opens a profile or requests some existing data, that read can be handled by a replica.
+[  579.10] This distributes the read workload across multiple database servers.
+[  585.06] Of course, replicas aren't always perfectly up to date.
+[  589.86] There can be a small replication delay, so your application needs to consider that when reading data immediately after a write.
+[  600.24] But for many read-heavy operations, this approach works extremely well.
+[  605.94] And Instagram also made use of caching.
+[  609.02] One technology they used was Memcached.
+[  613.94] Here's the idea.
+[  616.14] Imagine thousands of users are requesting the same popular photo or the same frequently accessed data.
+[  623.70] Without caching, your application might execute the same database query over and over again.
+[  631.94] But do you really need to ask the database for the same information every single time?
+[  638.90] Probably not.
+[  640.42] Instead, you can store frequently accessed data in memory.
+[  645.04] When a request comes in, your application first checks the cache.
+[  649.78] If the data is available, it returns the cached result.
+[  654.18] If it's not available, the application fetches it from the database and stores it in the cache for future requests.
+[  663.06] This reduces repeated database queries and helps improve response times.
+[  669.78] So now Instagram had multiple ways to handle database reads:
+[  673.46] Read replicas to distribute database queries, and also caching to avoid repeating queries unnecessarily.
+[  689.16] But there was still a problem.
+[  692.00] Read replicas with Read replicas help with reads.
+[  697.92] Caching helps reduce reads.
+[  701.16] But what happens when the primary database itself starts struggling with writes and the total amount of stored data?
+[  709.66] That's where the next stage begins.
+[  713.04] And our Stage 4:
+[  716.12] And that is The Photos Table Became Too Large As Instagram grew, the amount of data it was storing increased rapidly.
+[  724.46] And one of the biggest parts of that data was related to photos.
+[  729.76] Now, here's something important.
+[  731.98] Instagram doesn't necessarily store the actual image files directly inside PostgreSQL.
+[  737.70] The original image files are handled separately.
+[  743.24] The database stores information about those photos, such as their IDs, ownership, captions, and other metadata.
+[  751.76] And as more users uploaded photos, this metadata table kept growing.
+[  758.56] Eventually, Instagram decided to separate the photo-related data from the rest of its application data.
+[  766.56] This approach is called vertical partitioning.
+[  770.36] Let me explain.
+[  772.34] Imagine your original database contains tables for users, comments, likes, photos, and other application data.
+[  780.70] Everything lives inside the same database.
+[  784.30] Now, suppose the photos-related tables are growing much faster than everything else.
+[  792.02] Instead of keeping all these tables on the same database server, you can move the photo-related tables to a separate database.
+[  801.96] So now you have something like this:
+[  804.20] Your main database handles users and other application data.
+[  809.20] A separate database handles photo-related data.
+[  813.84] Your application simply decides which database to use based on the type of data it's accessing.
+[  822.68] Instagram used Django's database routing capabilities to make this easier.
+[  828.34] For example, when the application needs photo-related data, it routes the query to the photo database.
+[  837.68] And when it needs user-related data, it goes to the main database.
+[  843.12] This reduces the pressure on the original database and allows different parts of the system to scale independently.
+[  852.28] But this solution didn't last forever.
+[  854.62] The photo database continued growing.
+[  858.60] According to Mike Krieger's 2012 presentation, the photo database eventually grew beyond 60 GB.
+[  868.74] And here's where they hit an interesting limitation.
+[  873.32] At that time, the largest EC2 machine they were considering had around 68 GB of RAM.
+[  881.04] Think about that.
+[  883.24] Their database was already getting close to the memory capacity of the largest machine available to them.
+[  893.62] They couldn't simply keep upgrading the server forever.
+[  898.38] At some point, one machine was no longer enough.
+[  901.96] So, they needed a different approach.
+[  904.98] Now here comes the Stage 5:
+[  908.84] One Database Wasn't Enough— Sharding Now comes one of the most important parts of Instagram's scaling journey.
+[  917.74] They needed to distribute their data across multiple database servers.
+[  922.24] This technique is called database sharding.
+[  925.92] Let's understand how it works.
+[  928.20] Imagine you have a database containing photos from millions of users.
+[  936.16] Instead of keeping all those photos on one database server, you divide the data into smaller groups and distribute those groups across multiple machines.
+[  948.96] For example, you could divide users based on their IDs.
+[  953.96] Users with certain IDs go to one database, while other users go to another database.
+[  962.10] This way, each database is responsible for only a portion of the total data.
+[  968.02] But there's a problem with this approach.
+[  972.62] Let's say you have two database servers.
+[  975.94] You distribute your users between them.
+[  978.18] Now, a few months later, one database starts running out of storage or memory.
+[  984.84] So, you decide to add another database server.
+[  988.08] What happens now?
+[  989.78] If your sharding strategy is based on directly on the number of physical servers, adding another server can change the mapping of the user IDs to the databases.
+[ 1001.50] That means you may have to redistribute a huge amount of existing data.
+[ 1007.38] And moving that much data between database servers is expensive and very complicated.
+[ 1014.88] You don't want to do that every time you add another machine.
+[ 1018.90] Instagram came up with a clever solution.
+[ 1022.36] Instead of creating only a few fixed shards based on the number of physical servers, they created thousands of smaller logical shards.
+[ 1033.34] Let me explain the difference.
+[ 1035.18] A physical shard is an actual database server.
+[ 1039.60] and A logical shard is simply a smaller partition of your data.
+[ 1045.04] Instagram created thousands of logical shards and mapped them to a much smaller number of physical database servers.
+[ 1053.90] For example, imagine you have eight logical shards but only two physical database servers.
+[ 1065.88] You could map the first four logical shards to Server A and the remaining four to the Server B.
+[ 1074.84] Now, what happens when Server B becomes full?
+[ 1079.20] You can move some of its logical shards to a new database server.
+[ 1084.90] For example, you could move two logical shards from Server B to Server C.
+[ 1092.30] And then update the mapping between logical shards and physical servers.
+[ 1098.60] Your application can continue routing requests to the correct database using its mapping.
+[ 1108.48] Using this mapping.
+[ 1111.12] The important part is that you don't have to redistribute all your users or recalculate the entire sharding strategy.
+[ 1120.94] You're simply moving selected logical shards between physical machines.
+[ 1126.10] Instagram used PostgreSQL schemas to organize these logical shards.
+[ 1132.00] Each logical shard could have its own set of tables inside a PostgreSQL schema.
+[ 1138.78] This made it easier to manage and move data between database servers.
+[ 1144.92] And this is a really important system design lesson.
+[ 1148.06] Don't tie your logical data distribution directly to the number of physical servers you currently have.
+[ 1156.86] By creating more logical shards than physical machines, you give yourself much more flexibility when your infrastructure grows.
+[ 1167.58] But even after solving the storage and distribution problem, Instagram had one more challenge.
+[ 1173.80] And this one was particularly interesting.
+[ 1178.24] So here comes the Stage 6:
+[ 1181.12] And that is Generating Unique IDs Across Multiple Databases Remember how PostgreSQL normally generates IDs?
+[ 1192.06] You can create a table, define an auto-incrementing primary key, and every new row gets the next available number.
+[ 1202.00] For example:
+[ 1204.06] Your first photo gets ID1, The next one gets ID2, and Then ID3, and so on.
+[ 1211.88] This works perfectly fine when all your data is stored in one database.
+[ 1217.62] But what happens when you have multiple database shards?
+[ 1222.44] Imagine you have two database servers.
+[ 1226.16] Both servers have their own auto-incrementing sequences.
+[ 1229.84] The first photo inserted into Server A might receive ID1.
+[ 1235.66] And the first photo inserted into Server B might also receive ID1.
+[ 1241.36] Now you have two completely different photos with the same ID.
+[ 1246.42] That's a problem.
+[ 1247.72] Your application needs a way to generate unique IDs across all database servers without constantly asking one central server to generate them.
+[ 1258.28] Instagram came up with a very interesting solution.
+[ 1262.14] They designed a custom 64-bit ID system.
+[ 1266.62] And the clever part is that they divided those 64 bits into three separate sections.
+[ 1273.40] So Let's break it down.
+[ 1276.32] The first 41 bits represent time.
+[ 1280.26] More specifically, the number of milliseconds since a custom starting date, also known as an epoch.
+[ 1288.22] This means the ID contains information about when the record was created.
+[ 1293.96] The next 13 bits represent the logical shard ID.
+[ 1299.08] This tells the application which logical shard generated that ID.
+[ 1308.28] Since 13 bits can represent up to 8,192 different values, there's plenty of room for thousands of logical shards.
+[ 1325.12] And the final 10 bits represent a sequence of number.
+[ 1329.40] This is used to generate multiple unique IDs within the same shard and millisecond.
+[ 1336.74] 10 bits provide 1,024 possible sequence of values.
+[ 1343.06] So, a single logical shard can generate up to 1,024 IDs per millisecond using this scheme.
+[ 1356.22] Now, let's put everything together.
+[ 1359.84] When a new photo is inserted, the database generates an ID containing three pieces of information:
+[ 1367.92] When the photo was created.
+[ 1370.56] Which logical shard created it.
+[ 1372.18] And its sequence number.
+[ 1375.18] And here's another interesting detail.
+[ 1377.82] Instagram generated these IDs directly inside PostgreSQL using PL/pgSQL, PostgreSQL's internal programming language.
+[ 1399.66] They didn't need to introduce a completely separate ID generation service.
+[ 1404.14] This was important because they wanted to avoid adding more infrastructure and more things that could fail.
+[ 1436.36] And because the timestamp occupies the most significant bits, the IDs are roughly time-ordered.
+[ 1448.82] That means newer records generally have larger IDs.
+[ 1453.16] So, sorting by ID can also be useful when retrieving newer records.
+[ 1458.54] But there's one thing worth understanding.
+[ 1465.66] The shard ID inside the generated ID identifies the logical shard, not necessarily the physical server.
+[ 1474.52] The application can use its shard mapping to determine which physical database currently holds that logical shard.
+[ 1484.52] This gives Instagram a way to generate unique IDs across multiple databases while keeping the routing information inside the ID itself.
+[ 1498.66] And that's a pretty elegant solution.
+[ 1502.58] When comes The Result:
+[ 1504.52] of that solution.
+[ 1506.42] PostgreSQL Kept Scaling Now, let's look at the bigger picture.
+[ 1511.32] Instagram went from running its entire application on a single machine to operating an architecture with multiple application servers, caching layers, read replicas, and thousands of logical database shards.
+[ 1526.66] And they didn't have to throw away PostgreSQL to get there.
+[ 1531.76] In December 2012, Instagram's engineering team published an article explaining their sharding and ID generation approach.
+[ 1541.86] At that point, they reported handling more than 25 photo uploads and 90 likes every second.
+[ 1550.72] And the interesting thing is that PostgreSQL was still their primary database.
+[ 1556.62] Of course, Instagram's infrastructure continued evolving over the years.
+[ 1562.08] They introduced other technologies for specific workloads, including systems like Cassandra.
+[ 1569.94] But the important lesson isn't that PostgreSQL can solve every database problem.
+[ 1576.80] It's that you don't always need to replace your existing technology just because your application is growing.
+[ 1586.88] Sometimes, the real solution is to understand your bottleneck and improve the way you're using the tools you already have.
+[ 1599.06] Conclusion So, what can we learn from Instagram's scaling journey?
+[ 1605.76] First, start simple.
+[ 1608.62] You don't need a complicated infrastructure when you're building your first version.
+[ 1614.70] Second, understand database connections.
+[ 1617.52] Adding more application servers without managing database connections properly can create another bottleneck.
+[ 1626.04] Then comes Third, which is separate reads from writes when your workload requires it.
+[ 1632.80] Read replicas and caching can significantly reduce the pressure on your primary database.
+[ 1643.64] Fourth, understand the difference between vertical partitioning and horizontal partitioning.
+[ 1650.28] Vertical partitioning separates different types of data.
+[ 1654.36] whereas Horizontal partitioning, or sharding, distributes similar data across multiple database servers.
+[ 1662.42] And finally, think carefully about how you generate IDs when working with distributed databases.
+[ 1671.36] Instagram's 64-bit ID system is a great example of solving multiple problems with one relatively simple design.
+[ 1681.06] But perhaps the biggest lesson from this entire story is this:
+[ 1685.66] Don't look for a new database just because your current database is struggling.
+[ 1692.28] First, find out exactly what's causing the problem.
+[ 1696.83] It might be your connections, your read queries, your indexes, your storage, or the way you're distributing your data.
+[ 1707.46] And once you understand the actual bottleneck, you can choose the right solution.
+[ 1713.38] That's what a good system design is all about.
+[ 1717.98] If you enjoyed this video, make sure to like and subscribe to Programming with Adil.
+[ 1723.90] And let me know in the comments:
+[ 1725.64] Which part of Instagram's architecture did you find the most interesting?
+[ 1731.46] Thank you so much for watching.
+[ 1733.30] I'll see you in the next one!

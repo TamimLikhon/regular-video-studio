@@ -1,0 +1,7 @@
+Source: 1352x878, 1851.92s, audio: no
+No black bars to crop
+Encoding muted face.mp4 (30 fps)… this can take several minutes for a long video.
+Voiceover copied from the separate voice file
+
+face.mp4 1352x878 (aspect 1.5399), 1852s · voiceover 1851.91s
+Next: write episodes/instagram-postgresql-scaling/voiceover-en.txt (spoken words only), then node scripts/transcribe.mjs instagram-postgresql-scaling

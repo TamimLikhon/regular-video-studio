@@ -1,0 +1,20 @@
+Source: 1943.590s @ 60fps. Removing 249 gaps, keeping 249 frame-snapped segments.
+Planned output duration: 1851.917s (cut 91.67s of dead air).
+  segment 1/249
+  segment 26/249
+  segment 51/249
+  segment 76/249
+  segment 101/249
+  segment 126/249
+  segment 151/249
+  segment 176/249
+  segment 201/249
+  segment 226/249
+Concatenating video segments…
+Concatenating audio segments (lossless WAV)…
+Encoding final voiceover mp3 (single pass)…
+
+Done.
+  video: episodes/instagram-postgresql-scaling/cut-video.mp4 -> 1851.880s
+  audio: episodes/instagram-postgresql-scaling/voiceover-raw.mp3 -> 1851.880s
+  drift: 0.000s

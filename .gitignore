@@ -1,0 +1,19 @@
+node_modules/
+out/
+
+# Raw/working video and audio are large — fetched from Google Drive in Colab instead
+*.mov
+*.mp4
+*.mp3
+*.wav
+public/videos/*/video/
+public/videos/*/audio/
+public/videos/*/thumb/*.png
+public/videos/*/thumb/*.jpg
+
+# Logs and generated check-render stills
+episodes/*/render-log.txt
+out/check/
+
+.DS_Store
+*.log

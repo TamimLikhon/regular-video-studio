@@ -1,0 +1,15 @@
+Source duration: 1943.59s. Removing 249 gaps, keeping 249 segments.
+Estimated output duration: 1851.92s (cut 91.67s of dead air).
+  encoded segment 1/249
+  encoded segment 26/249
+  encoded segment 51/249
+  encoded segment 76/249
+  encoded segment 101/249
+  encoded segment 126/249
+  encoded segment 151/249
+  encoded segment 176/249
+  encoded segment 201/249
+  encoded segment 226/249
+Concatenating segments…
+Done: episodes/instagram-postgresql-scaling/cut.mp4
+Actual output duration: 1855.78s
